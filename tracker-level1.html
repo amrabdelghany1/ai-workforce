@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>السلمة الأولى — رحلة الـ 69 يوم</title>
+<style>
+:root{color-scheme:dark;
+  --bg:#0f1117;--card:#171a23;--card2:#1e2230;--ink:#eceef4;--muted:#9aa0b4;--line:#2a2f40;
+  --g1:#f2b84b;--g2:#ff8a5b;--xp:linear-gradient(90deg,#f2b84b,#ff8a5b);
+  --accent:#3ecf8e;--accent-soft:rgba(62,207,142,.12);--gold:#f2b84b;--gold-soft:rgba(242,184,75,.12);
+  --fire:#ff8a5b;--red:#ff6b6b;--red-soft:rgba(255,107,107,.1);--blue:#5aa8ff;--violet:#a78bfa;--done:#6d7388;--onacc:#0b1a13;
+  --hi:rgba(255,255,255,.05);--glass:rgba(15,17,23,.72);
+  --shadow:0 1px 0 var(--hi) inset,0 10px 28px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);
+  --cardgrad:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);
+  --glowg:0 0 18px rgba(242,184,75,.45),0 0 42px rgba(255,138,91,.18)}
+@media (prefers-color-scheme:light){:root{color-scheme:light;
+  --bg:#f4f2ec;--card:#ffffff;--card2:#f6f3ea;--ink:#1b1d26;--muted:#5d6275;--line:#e2ddd0;
+  --g1:#d99a1e;--g2:#e8653a;--xp:linear-gradient(90deg,#e8a92c,#ef7445);
+  --accent:#1f9e68;--accent-soft:rgba(31,158,104,.1);--gold:#c98a12;--gold-soft:rgba(232,169,44,.14);
+  --fire:#e8653a;--red:#d93f3f;--red-soft:rgba(217,63,63,.08);--blue:#2f7fd6;--violet:#7c5cd6;--done:#9a9da8;--onacc:#fff;
+  --hi:rgba(255,255,255,.9);--glass:rgba(244,242,236,.78);
+  --shadow:0 1px 0 var(--hi) inset,0 6px 20px rgba(60,45,10,.08),0 1px 3px rgba(60,45,10,.08);
+  --cardgrad:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 60%);
+  --glowg:0 0 14px rgba(232,169,44,.35),0 0 30px rgba(239,116,69,.12)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;overflow-x:hidden;
+  background-image:radial-gradient(900px 420px at 85% -120px,rgba(242,184,75,.09),transparent 70%),radial-gradient(700px 380px at 0% 30%,rgba(167,139,250,.05),transparent 70%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);cursor:pointer;
+  box-shadow:0 1px 0 var(--hi) inset,0 2px 0 rgba(0,0,0,.25);transition:transform .12s,box-shadow .2s,border-color .2s}
+button:hover{border-color:rgba(242,184,75,.55);box-shadow:0 1px 0 var(--hi) inset,0 0 0 1px rgba(242,184,75,.15),0 0 16px rgba(242,184,75,.22)}
+button:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0) inset}
+button.primary{background:var(--xp);color:#1a1205;border-color:transparent;font-weight:800;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 3px 0 #b5652f,0 6px 18px rgba(242,184,75,.25)}
+button.primary:hover{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 3px 0 #b5652f,var(--glowg)}
+button.primary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 0 #b5652f}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=number],input[type=text],input[type=url],input[type=date]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;box-shadow:0 2px 6px rgba(0,0,0,.2) inset}
+input::placeholder{color:var(--muted)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);padding:9px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hrow{display:flex;align-items:center;gap:11px}
+.lvl-badge{width:42px;height:42px;border-radius:13px;background:var(--xp);display:grid;place-items:center;font-weight:900;font-size:18px;color:#1a1205;flex:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -3px 0 rgba(0,0,0,.18) inset,var(--glowg);animation:lvlpulse 3.2s ease-in-out infinite}
+@keyframes lvlpulse{50%{box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 0 26px rgba(242,184,75,.65),0 0 54px rgba(255,138,91,.25)}}
+.hmid{flex:1;min-width:0}
+.htitle{font-weight:800;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
+.bar{height:9px;background:var(--card2);border-radius:99px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.35) inset;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+#h-xpbar>i,.xpbar>i{background:var(--xp);box-shadow:0 0 10px rgba(242,184,75,.55)}
+#h-xpbar>i::after,.xpbar>i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);transform:translateX(-120%);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.hmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:3px;gap:8px}
+.hmeta b{color:var(--ink)}
+.iconbtn{font-size:17px;padding:4px 10px}
+main{padding:14px 0 70px}
+.card{background:var(--cardgrad),var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.warn{font-size:13px;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(242,184,75,.35);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+.hidden{display:none!important}
+/* hero */
+.hero{display:flex;gap:15px;align-items:center}
+.ring{width:88px;height:88px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:18px;
+  background:conic-gradient(from 0deg,var(--g1),var(--g2) var(--p,0%),var(--card2) var(--p,0%));
+  box-shadow:0 0 20px rgba(242,184,75,.28),0 0 0 1px var(--line)}
+.ring span{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--card2),var(--card));display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4) inset;
+  background-clip:padding-box;color:var(--gold);text-shadow:0 0 12px rgba(242,184,75,.45)}
+.rank{font-size:21px;font-weight:900;line-height:1.3;background:var(--xp);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:13px;color:var(--muted)}
+.xpbar{margin-top:8px;height:13px}
+.xpbar.glow{animation:glow .9s}@keyframes glow{40%{box-shadow:0 0 16px 4px rgba(242,184,75,.7)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(6,1fr)}}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:13px;padding:8px 4px;text-align:center;box-shadow:0 1px 0 var(--hi) inset}
+.stat b{display:block;font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}.stat small{font-size:11.5px;color:var(--muted)}
+.stat.fire{border-color:rgba(255,138,91,.35)}.stat.fire b{color:var(--fire);text-shadow:0 0 12px rgba(255,138,91,.45)}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+/* quest + pace */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.two .card{margin-bottom:0}
+.two>.card:not(.pace){position:relative;border-color:rgba(242,184,75,.55);
+  background:radial-gradient(420px 160px at 90% 0%,rgba(242,184,75,.16),transparent 70%),linear-gradient(180deg,rgba(255,138,91,.05),transparent 60%),var(--card);
+  box-shadow:var(--shadow),0 0 0 1px rgba(242,184,75,.18),0 0 26px rgba(242,184,75,.14)}
+.two>.card:not(.pace)::before{content:"";position:absolute;inset-inline:16px;top:-1px;height:2px;border-radius:2px;background:var(--xp);box-shadow:0 0 10px rgba(242,184,75,.8)}
+.two>.card:not(.pace) .k{color:var(--gold)}
+.k{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:6px;letter-spacing:.2px}
+.qt{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:4px}
+.qm{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;border-radius:99px;padding:0 9px;font-size:12px;font-weight:800;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(62,207,142,.25)}
+.pill.gold{background:var(--xp);color:#1a1205;border-color:transparent;box-shadow:0 0 10px rgba(242,184,75,.35)}
+.pill.type{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400}
+.pace .big{font-size:21px;font-weight:900;line-height:1.3}
+.ok{color:var(--accent)}.warnc{color:var(--gold)}.late{color:var(--red)}
+.wk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.wk div{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:6px;text-align:center;font-size:11.5px;color:var(--muted);box-shadow:0 1px 0 var(--hi) inset}
+.wk b{display:block;font-size:17px;color:var(--blue)}
+/* map */
+.map{display:flex;gap:9px;overflow-x:auto;padding:6px 4px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.node{flex:none;width:116px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:13px;padding:8px;cursor:pointer;position:relative;box-shadow:0 1px 0 var(--hi) inset,0 4px 12px rgba(0,0,0,.25);transition:transform .15s,box-shadow .2s}
+.node:hover{transform:translateY(-2px)}
+.node .n{font-size:11.5px;color:var(--muted)}.node .t{font-size:12.5px;font-weight:800;line-height:1.35;height:34px;overflow:hidden}
+.node .mini{height:5px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:6px}.node .mini>i{display:block;height:100%;background:var(--accent)}
+.node.done{border-color:var(--gold);box-shadow:0 0 0 1px rgba(242,184,75,.35),0 0 18px rgba(242,184,75,.3)}.node.done .mini>i{background:var(--xp)}
+.node.done::after{content:"🏆";position:absolute;top:4px;left:6px;font-size:13px;filter:drop-shadow(0 0 5px rgba(242,184,75,.9))}
+.node.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 16px rgba(62,207,142,.3)}
+.node.locked{opacity:.5}
+/* tabs, badges, income */
+.tabs{display:flex;gap:8px;margin:16px 0 10px;flex-wrap:wrap}
+.tabs button.on{border-color:var(--gold);color:var(--gold);font-weight:800;box-shadow:0 1px 0 var(--hi) inset,0 0 14px rgba(242,184,75,.25)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.badge{text-align:center;border:1px solid var(--line);border-radius:13px;padding:9px 3px;font-size:12px;line-height:1.35;background:var(--card2)}
+.badge .ic{font-size:26px;display:block;filter:grayscale(1);opacity:.3;line-height:1.3}
+.badge.on{border-color:rgba(242,184,75,.7);background:radial-gradient(circle at 50% 20%,rgba(242,184,75,.22),transparent 70%),var(--card2);box-shadow:0 0 0 1px rgba(242,184,75,.25),0 0 18px rgba(242,184,75,.25)}
+.badge.on .ic{filter:drop-shadow(0 0 8px rgba(242,184,75,.75));opacity:1}
+.badge.new{animation:bump .8s}.badge b{display:block;font-size:12.5px}.badge .d{color:var(--muted);font-size:11px;display:block}
+/* sections */
+details.sec{background:var(--cardgrad),var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;box-shadow:var(--shadow)}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 15px}
+details.sec>summary::-webkit-details-marker{display:none}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.st{font-weight:800;line-height:1.4}.sm{font-size:12px;color:var(--muted);white-space:nowrap}
+.sbar{margin-top:8px;height:7px}.sbar>i{background:var(--accent)}
+.sec.complete{border-color:rgba(242,184,75,.75);box-shadow:var(--shadow),0 0 0 1px rgba(242,184,75,.25),0 0 28px rgba(242,184,75,.22)}
+.sec.complete .st{color:var(--gold)}.sec.complete .st::before{content:"🏆 "}
+.sec.complete .sbar>i{background:var(--xp);box-shadow:0 0 8px rgba(242,184,75,.6)}
+.sbody{padding:0 12px 12px}
+.snote{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+details.day{border:1px solid var(--line);border-radius:13px;margin:8px 0;padding:0 8px;background:var(--card2);box-shadow:0 1px 0 var(--hi) inset}
+details.day>summary{list-style:none;cursor:pointer;padding:10px 2px;display:flex;gap:8px;align-items:baseline;font-size:14px;font-weight:800}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary .dt{flex:1;min-width:0}
+details.day>summary .dc{color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+details.day.full>summary{color:var(--done)}details.day.full>summary::after{content:"✓";color:var(--accent);font-weight:900;text-shadow:0 0 8px rgba(62,207,142,.6)}
+details.day.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 16px rgba(62,207,142,.18)}
+details.day.lightw>summary .dt::after{content:" 🌿";}
+.group{margin:10px 0 4px}.group>h3{font-size:13.5px;margin:0 0 3px;color:var(--muted)}
+.group.gate{background:var(--gold-soft);border:1px solid rgba(242,184,75,.3);border-radius:13px;padding:8px}
+.group.bossg{background:var(--red-soft);border:1px solid rgba(255,107,107,.3);border-radius:13px;padding:8px}
+.group.gate>h3{color:var(--gold)}.group.bossg>h3{color:var(--red)}
+.task{display:flex;gap:11px;align-items:flex-start;padding:8px 5px;border-radius:11px;position:relative;transition:background .2s}
+.task:hover{background:rgba(255,255,255,.03)}
+.task input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;margin:2px 0 0;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);background:var(--bg);cursor:pointer;position:relative;transition:background .2s,border-color .2s,box-shadow .25s}
+.task input[type=checkbox]:hover{border-color:var(--accent);box-shadow:0 0 10px rgba(62,207,142,.35)}
+.task input[type=checkbox]::after{content:"";position:absolute;left:50%;top:44%;width:6px;height:11px;border:solid var(--onacc);border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(45deg) scale(0);transition:transform .22s cubic-bezier(.3,1.8,.5,1)}
+.task input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,207,142,.18),0 0 14px rgba(62,207,142,.6)}
+.task input[type=checkbox]:checked::after{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+.task.pop{animation:flash .7s}@keyframes flash{0%{background:rgba(62,207,142,.18)}100%{background:transparent}}
+.task.pop input{animation:ringpop .55s}@keyframes ringpop{0%{box-shadow:0 0 0 0 rgba(62,207,142,.8)}100%{box-shadow:0 0 0 14px rgba(62,207,142,0)}}
+.tbody{flex:1;min-width:0}
+.tx{white-space:pre-line;font-size:15px;overflow-wrap:anywhere;transition:color .3s}
+.task.done .tx{color:var(--done);text-decoration:line-through;text-decoration-thickness:1px}
+.tmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.task.boss{border:1px solid rgba(255,107,107,.4);background:linear-gradient(180deg,rgba(255,107,107,.12),rgba(255,107,107,.04));box-shadow:0 0 16px rgba(255,107,107,.12)}
+.task.milestone{border:1px solid rgba(62,207,142,.4);background:linear-gradient(180deg,rgba(62,207,142,.12),rgba(62,207,142,.03))}
+.task.ship{border-inline-start:3px solid var(--blue)}
+.task.gate{border-inline-start:3px solid var(--violet)}
+.ev{display:flex;gap:6px;margin-top:6px}.ev input{flex:1;font-size:13px;padding:6px 9px}
+.ev a{font-size:13px;align-self:center;color:var(--blue)}
+a{color:var(--blue)}
+ul.info{margin:4px 0 8px;padding-inline-start:20px;font-size:14px}ul.info li{margin:4px 0}ul.info li::marker{color:var(--gold)}
+/* fx */
+.floatxp{position:fixed;z-index:60;font-weight:900;color:var(--gold);pointer-events:none;font-size:22px;text-shadow:0 0 10px rgba(242,184,75,.8),0 1px 4px rgba(0,0,0,.5);animation:fl 1.1s forwards}
+@keyframes fl{from{transform:translateY(0) scale(.6);opacity:1}25%{transform:translateY(-14px) scale(1.2)}to{transform:translateY(-70px) scale(1);opacity:0}}
+#toasts{position:fixed;z-index:70;bottom:14px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:rgba(30,34,48,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#eceef4;border:1px solid rgba(242,184,75,.4);padding:10px 16px;border-radius:13px;font-size:14px;box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 16px rgba(242,184,75,.15);animation:tin .35s;max-width:92vw;text-align:center}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+#modal{position:fixed;inset:0;z-index:90;background:rgba(6,8,12,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}
+#modal .box{position:relative;background:radial-gradient(360px 200px at 50% 0%,rgba(242,184,75,.18),transparent 70%),var(--card);border:1px solid rgba(242,184,75,.5);border-radius:24px;padding:26px 20px 22px;text-align:center;max-width:390px;width:100%;animation:bounce .6s;
+  box-shadow:0 1px 0 var(--hi) inset,0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(242,184,75,.22)}
+#modal .big{font-size:52px;line-height:1;width:96px;height:96px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(242,184,75,.35),rgba(255,138,91,.08) 60%,transparent 72%);
+  filter:drop-shadow(0 0 14px rgba(242,184,75,.75));animation:trophy 2.4s ease-in-out infinite}
+@keyframes trophy{50%{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 0 22px rgba(242,184,75,.95))}}
+#modal h2{margin:6px 0;font-size:21px;font-weight:900;background:var(--xp);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mbtns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+@keyframes bounce{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.07)}100%{transform:scale(1)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media (prefers-color-scheme:light){
+  .lvl-badge,button.primary,.pill.gold{color:#2a1a04}
+  .toast{background:rgba(27,29,38,.92)}
+  #modal{background:rgba(40,35,20,.35)}
+  .task:hover{background:rgba(0,0,0,.025)}
+  header{box-shadow:0 6px 18px rgba(60,45,10,.08)}
+  button{box-shadow:0 1px 0 var(--hi) inset,0 2px 0 rgba(60,45,10,.12)}
+  input[type=number],input[type=text],input[type=url],input[type=date]{background:#fff;box-shadow:0 1px 3px rgba(60,45,10,.08) inset}
+  .bar{box-shadow:0 1px 2px rgba(60,45,10,.15) inset}
+  .ring span{box-shadow:0 2px 6px rgba(60,45,10,.12) inset}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <div class="lvl-badge" id="h-lvl">1</div>
+  <div class="hmid">
+    <div class="htitle" id="h-title">السلمة الأولى · 69 يوم</div>
+    <div class="bar" id="h-xpbar"><i></i></div>
+    <div class="hmeta"><span id="h-rank">—</span><span>🔥 <b id="h-streak">0</b> · 🛡️ <b id="h-shield">0</b> · ⭐ <b id="h-xp">0</b></span></div>
+  </div>
+  <button class="iconbtn" id="btn-sound" title="الصوت" aria-label="تشغيل أو إيقاف الصوت">🔇</button>
+</div></header>
+
+<main><div class="wrap">
+  <div class="warn hidden" id="store-warn">المتصفح ده مش بيسمح بالحفظ. تقدمك هيضيع لما تقفل الصفحة؛ استخدم "تصدير نسخة احتياطية" قبل ما تقفل.</div>
+  <div class="warn hidden" id="bk-warn"></div>
+
+  <section class="card">
+    <div class="hero">
+      <div class="ring" id="ring"><span id="ring-t">0%</span></div>
+      <div style="flex:1;min-width:0">
+        <div class="sub">رتبتك</div>
+        <div class="rank" id="rank">—</div>
+        <div class="bar xpbar" id="xpbar"><i id="xp-bar"></i></div>
+        <div class="sub" id="xp-sub"></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat fire"><b id="g-streak">0</b><small>🔥 أيام شغل متتالية</small></div>
+      <div class="stat"><b id="g-longest">0</b><small>🏅 أطول سلسلة</small></div>
+      <div class="stat"><b id="g-xp">0</b><small>⭐ النقاط</small></div>
+      <div class="stat"><b><span id="s-done">0</span>/<span id="s-total">0</span></b><small>✅ البنود</small></div>
+      <div class="stat"><b id="s-today">0</b><small>النهارده</small></div>
+      <div class="stat"><b><span id="s-miles">0</span>/<span id="s-mtotal">0</span></b><small>🏁 المحطات</small></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <div class="k">⚔️ مهمة النهارده</div>
+      <div class="qt" id="q-t">—</div>
+      <div class="qm" id="q-m"></div>
+      <div class="row">
+        <button class="primary" id="q-done">خلصتها ✓</button>
+        <button id="q-go">وريني مكانها</button>
+        <button id="q-skip">اللي بعدها</button>
+        <span class="pill gold" id="q-xp"></span>
+      </div>
+    </section>
+    <section class="card pace">
+      <div class="k">🧭 إنت فين من الخطة</div>
+      <div id="pace"></div>
+      <div class="wk"><div><b id="w-xp">0</b>نقط الأسبوع</div><div><b id="w-items">0</b>بنود الأسبوع</div><div><b id="w-days">0</b>أيام شغل الأسبوع</div></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <div class="k">🗺️ الخريطة</div>
+    <div class="map" id="map"></div>
+  </section>
+
+  <div class="tabs">
+    <button class="on" data-tab="quests">📋 المهام</button>
+    <button data-tab="badges">🎖️ الأوسمة <span id="bd-count"></span></button>
+  </div>
+  <div id="tab-quests"><div id="sections"></div></div>
+  <div id="tab-badges" class="hidden"><section class="card"><div class="badges" id="badges"></div></section></div>
+
+  <div class="tools">
+    <button id="btn-open">افتح الكل</button>
+    <button id="btn-close">اقفل الكل</button>
+    <button class="primary" id="btn-export">💾 تصدير نسخة احتياطية</button>
+    <button id="btn-import">📂 استيراد نسخة</button>
+    <button id="btn-start">📅 إعادة ضبط البداية</button>
+    <button id="btn-reset">مسح كل التقدم</button>
+    <input type="file" id="file" accept="application/json,.json" class="hidden">
+  </div>
+  <p class="sub" style="margin-top:12px">اليوم 1: <b id="start-t">—</b>. كل تواريخ الخطة محسوبة منه. التقدم بيتحفظ في المتصفح ده بس. صدّر نسخة كل أسبوع، وتقدر تستوردها في أي متصفح أو جهاز تاني.</p>
+</div></main>
+<canvas id="fx"></canvas>
+<div id="toasts"></div>
+<div id="modal"><div class="box"><div class="big" id="m-ic">🎉</div><h2 id="m-h"></h2><p id="m-p" class="sub"></p><div id="mbtns"><button class="primary" id="m-ok">كمّل</button></div></div></div>
+
+<script>
+const GAME = {"meta": {"title": "السلمة الأولى — رحلة الـ 69 يوم", "short": "السلمة الأولى · 69 يوم", "key": "ai-agent-path-level1-v1", "exportName": "level1-progress", "lwOff": 0, "titles": ["مستكشف", "متدرب", "صاحب أول مشروع", "صانع مهارات", "مفوّض شاطر", "صانع محتوى", "صاحب منتج", "مُنسّق", "مهندس سير عمل", "بنّاء المكتب", "مشغّل أدوات متخرج"], "levelLines": ["البداية.", "إيدك اتحركت، ودي أصعب خطوة.", "أول حاجة شغالة باسمك.", "بقيت بتعلّم الوكيل بدل ما تكرر عليه.", "بقيت بتفوّض وتراجع، مش بتكتب كل حاجة بنفسك.", "صوتك بقى بيوصل لناس.", "عندك حاجة بتتباع من غير ما تقعد معاها.", "عندك حاجة شغالة 24 ساعة.", "بتربط الأنظمة ببعض بثقة.", "المكتب الافتراضي واقف على رجليه.", "السلمة الأولى خلصت. السلمة التانية مستنياك."]}, "sections": [{"id": "threads", "kind": "threads", "title": "🧵 الخيوط التلاتة (خدمات · منتج · ميديا)", "note": "من وقت الخيوط اليومي. 🌿 = أسبوع خفيف (نص الحمل ومن غير تعلّم جديد). 🏁 = محطة كبيرة. أول مشروع مدفوع وأول ورشة في تراكر السلمة التانية.", "groups": [{"id": "miles", "label": "محطات (أهداف محسوبة، مش وعود)", "items": [{"id": "m-names", "t": "10 أسماء حقيقية من شبكة معارفك (الاسم، المكان، القناة، ليه ده بالذات)", "type": "ship", "xp": 40, "wk": 1, "evidence": false}, {"id": "m-niche", "t": "النيش اتحدد من 10 مكالمات (مشكلة اتكررت 3 مرات أو أكتر)", "type": "ship", "xp": 60, "wk": 3, "evidence": false}, {"id": "m-launch", "t": "إطلاق أول منتج رقمي (صفحة بيع شغالة بدفع حقيقي)", "type": "ship", "xp": 80, "pd": 38, "evidence": true}, {"id": "m-sale", "label": "أول بيع", "t": "أول بيعة للمنتج الرقمي (الهدف آخر الأسبوع 8)", "type": "milestone", "xp": 100, "wk": 8, "evidence": true}, {"id": "m-names2", "t": "10 أسماء حقيقية من أماكن بتشوفها في يومك", "type": "ship", "xp": 40, "wk": 9, "evidence": false}, {"id": "m-client", "label": "أول عميل", "t": "أول عميل وافق على ديمو أو بايلوت (حتى لو صغير)", "type": "milestone", "xp": 100, "pd": 65, "evidence": true}]}, {"id": "w1", "label": "الأسبوع 1", "wk": 1, "fold": true, "light": false, "items": [{"id": "w1-خدمات", "label": "خدمات", "t": "10 أسماء حقيقية من شبكة معارفك (الاسم، المكان، قناة التواصل، ليه ده بالذات) + أول مكالمتين استكشاف", "type": "thread", "xp": 10, "wk": 1, "evidence": false}, {"id": "w1-ميديا", "label": "ميديا", "t": "تختار المنصة الأساسية بدليل (فين بينشر 10 صناع محتوى AI ليهم جمهور من النوع اللي بتستهدفه) + أول منشور في الأسبوع الأول", "type": "thread", "xp": 10, "wk": 1, "evidence": false}]}, {"id": "w2", "label": "الأسبوع 2", "wk": 2, "fold": true, "light": false, "items": [{"id": "w2-خدمات", "label": "خدمات", "t": "4 مكالمات استكشاف", "type": "thread", "xp": 10, "wk": 2, "evidence": false}, {"id": "w2-منتج", "label": "منتج", "t": "3 أفكار منتج مكتوبة", "type": "thread", "xp": 10, "wk": 2, "evidence": false}, {"id": "w2-ميديا", "label": "ميديا", "t": "منشورين", "type": "thread", "xp": 10, "wk": 2, "evidence": false}]}, {"id": "w3", "label": "الأسبوع 3", "wk": 3, "fold": true, "light": false, "items": [{"id": "w3-خدمات", "label": "خدمات", "t": "مكالمات لحد ما تكمل 10 ← النيش = المشكلة اللي اتكررت 3 مرات أو أكتر (لو مفيش تكرار، النيش لسه مش متحدد)", "type": "thread", "xp": 10, "wk": 3, "evidence": false}, {"id": "w3-ميديا", "label": "ميديا", "t": "منشورين + فيديو قصير", "type": "thread", "xp": 10, "wk": 3, "evidence": false}]}, {"id": "w4", "label": "الأسبوع 4", "wk": 4, "fold": true, "light": true, "items": [{"id": "w4-خدمات", "label": "خدمات", "t": "يبدأ البيع (اليوم 22): صفحة الخدمات + Upwork + 5 إيميلات (اليوم 24)", "type": "thread", "xp": 10, "wk": 4, "evidence": false}, {"id": "w4-ميديا", "label": "ميديا", "t": "منشور واحد", "type": "thread", "xp": 10, "wk": 4, "evidence": false}]}, {"id": "w5", "label": "الأسبوع 5", "wk": 5, "fold": true, "light": false, "items": [{"id": "w5-خدمات", "label": "خدمات", "t": "ديمو حي على بيانات تجريبية (اليوم 25) + رأي 3 أشخاص عليه (اليوم 26)", "type": "thread", "xp": 10, "wk": 5, "evidence": false}, {"id": "w5-ميديا", "label": "ميديا", "t": "منشورين", "type": "thread", "xp": 10, "wk": 5, "evidence": false}]}, {"id": "w6", "label": "الأسبوع 6", "wk": 6, "fold": true, "light": false, "items": [{"id": "w6-خدمات", "label": "خدمات", "t": "متابعة", "type": "thread", "xp": 10, "wk": 6, "evidence": false}, {"id": "w6-منتج", "label": "منتج", "t": "بحث الطلب واختيار المنتج (اليوم 34)", "type": "thread", "xp": 10, "wk": 6, "evidence": false}, {"id": "w6-ميديا", "label": "ميديا", "t": "محرك المحتوى (35 و37)", "type": "thread", "xp": 10, "wk": 6, "evidence": false}]}, {"id": "w7", "label": "الأسبوع 7", "wk": 7, "fold": true, "light": false, "items": [{"id": "w7-خدمات", "label": "خدمات", "t": "متابعة", "type": "thread", "xp": 10, "wk": 7, "evidence": false}, {"id": "w7-منتج", "label": "منتج", "t": "بناء + الإطلاق (الأيام 38–41)", "type": "thread", "xp": 10, "wk": 7, "evidence": false}, {"id": "w7-ميديا", "label": "ميديا", "t": "منشور الإطلاق", "type": "thread", "xp": 10, "wk": 7, "evidence": false}]}, {"id": "w8", "label": "الأسبوع 8", "wk": 8, "fold": true, "light": true, "items": [{"id": "w8-منتج", "label": "منتج", "t": "دفعة أول بيعة (الهدف آخر الأسبوع ده)", "type": "thread", "xp": 10, "wk": 8, "evidence": false}, {"id": "w8-ميديا", "label": "ميديا", "t": "منشور واحد", "type": "thread", "xp": 10, "wk": 8, "evidence": false}]}, {"id": "w9", "label": "الأسبوع 9", "wk": 9, "fold": true, "light": false, "items": [{"id": "w9-خدمات", "label": "خدمات", "t": "بوابة تضارب المصالح + 10 أسماء حقيقية من أماكن بتشوفها في يومك", "type": "thread", "xp": 10, "wk": 9, "evidence": false}, {"id": "w9-منتج", "label": "منتج", "t": "لو مفيش بيعة: 5 محادثات مع مشترين محتملين قبل أي تعديل", "type": "thread", "xp": 10, "wk": 9, "evidence": false}, {"id": "w9-ميديا", "label": "ميديا", "t": "1–2 منشور", "type": "thread", "xp": 10, "wk": 9, "evidence": false}]}, {"id": "w10", "label": "الأسبوع 10", "wk": 10, "fold": true, "light": false, "items": [{"id": "w10-خدمات", "label": "خدمات", "t": "مكالمات استكشاف محلية", "type": "thread", "xp": 10, "wk": 10, "evidence": false}, {"id": "w10-ميديا", "label": "ميديا", "t": "1–2 منشور", "type": "thread", "xp": 10, "wk": 10, "evidence": false}]}, {"id": "w11", "label": "الأسبوع 11", "wk": 11, "fold": true, "light": false, "items": [{"id": "w11-خدمات", "label": "خدمات", "t": "ديمو المكتب الافتراضي على النيش", "type": "thread", "xp": 10, "wk": 11, "evidence": false}, {"id": "w11-ميديا", "label": "ميديا", "t": "1–2 منشور", "type": "thread", "xp": 10, "wk": 11, "evidence": false}]}, {"id": "w12", "label": "الأسبوع 12", "wk": 12, "fold": true, "light": true, "items": [{"id": "w12-خدمات", "label": "خدمات", "t": "التسعير + عرض بايلوت مكتوب", "type": "thread", "xp": 10, "wk": 12, "evidence": false}, {"id": "w12-ميديا", "label": "ميديا", "t": "منشور واحد", "type": "thread", "xp": 10, "wk": 12, "evidence": false}]}, {"id": "w13", "label": "الأسبوع 13", "wk": 13, "fold": true, "light": false, "items": [{"id": "w13-خدمات", "label": "خدمات", "t": "تواصل ومحادثات، والتخرج (اليوم 69)", "type": "thread", "xp": 10, "wk": 13, "evidence": false}, {"id": "w13-ميديا", "label": "ميديا", "t": "1–2 منشور", "type": "thread", "xp": 10, "wk": 13, "evidence": false}]}]}, {"id": "gates", "kind": "gates", "title": "🚧 البوابات الإجبارية", "note": "كل بوابة لازم تتقفل قبل اللي بعدها. مفيش استثناء.", "groups": [{"id": "gt", "label": "", "kind": "gate", "items": [{"id": "g-kit", "t": "حزمة الأمان الدنيا قبل أي تشغيل عند عميل: موافقة بشرية، وحد صرف يومي، وتنبيه، ونسخة احتياطية يومية، ومفاتيح منفصلة، وسيرفر في منطقة قوانين عميلك، وعقد + DPA من محامي.", "type": "gate", "xp": 50, "evidence": false, "pd": 24}, {"id": "g-week1", "t": "بوابة الأسبوع الأول (بعد اليوم 6 — في يوم المراجعة): لازم تعديها كلها عشان تنتقل للأسبوع التاني: المستودع فيه حفظ متتالي كل يوم؛ ملف CLAUDE.md مكتوب بإيدك وتشرح قواعده من غير ما تفتحه؛ جولة تحقق بصري موثقة؛ السكربت شغال؛ وتعيد بناء حاجة صغيرة من الذاكرة من غير ملاحظات. اللي يقع فيه بند، تعيد اليوم بتاعه بس — مش الأسبوع كله.", "type": "gate", "xp": 50, "evidence": false, "pd": 5}, {"id": "g-demo", "t": "مفيش عقد تسليم قبل ديمو حي على staging وبيانات تجريبية.", "type": "gate", "xp": 50, "evidence": false, "pd": 24}, {"id": "g-contract", "t": "بوابة تضارب المصالح: راجعت عقودك (عدم المنافسة، وتضارب المصالح، والحصرية) قبل البيع لأي قطاع ليك علاقة بيه في شغل تاني.", "type": "gate", "xp": 50, "evidence": false, "wk": 9}]}]}, {"id": "p0", "kind": "phase", "label": "المرحلة 0", "title": "المرحلة 0 — التأسيس", "short": "التأسيس", "range": "الأيام 1–3", "note": "", "groups": [{"id": "d1", "label": "اليوم 1 — الحسابات والاشتراكات", "fold": true, "items": [{"id": "d1-0", "label": "تعلّم", "t": "إيه الفرق بين الاشتراك والـ API (الاشتراك = باقة شهرية بحدود استخدام، والـ API = تدفع على قد الاستهلاك). ليه كلود برو هو أول اشتراك: بيشغّل كلود كود، وبيشغّل أوبن كلو بعدين بنفس الحساب.", "type": "learn", "xp": 5, "pd": 1, "evidence": false}, {"id": "d1-1", "label": "بناء", "t": "اعمل حساب كلود واشترك برو (20 دولار). اعمل حساب جيت هاب. افتح ملف COSTS.md وسجّل أول مصروف. اتأكد إن كلود كود اتثبّت وشغال (claude --version).", "type": "build", "xp": 8, "pd": 1, "evidence": false}, {"id": "d1-2", "label": "المخرج", "t": "كلود برو شغال + جيت هاب جاهز + ملف التكاليف مفتوح.", "type": "output", "xp": 12, "pd": 1, "evidence": false}], "info": [], "pd": 1}, {"id": "d2", "label": "اليوم 2 — التيرمينال وجيت وبايثون", "fold": true, "items": [{"id": "d2-0", "label": "تعلّم", "t": "أوامر التيرمينال الأساسية (التنقل، الملفات، الصلاحيات) + جيت (مستودع، فرع، كوميت، دفع وسحب). بداية مراجعة بايثون من مجتمع بايثون العربي.", "type": "learn", "xp": 5, "pd": 2, "evidence": false}, {"id": "d2-1", "label": "بناء", "t": "اعمل أول مستودع على جيت هاب، ارفع عليه ملفات المنهج. اكتب أول سكربت بايثون صغير (يقرأ ملف ويطلع ملخص). جرّب أوامر جيت كلها على المستودع ده. واكتب أول نسخة قصيرة من ملف CLAUDE.md العام بإيدك (أسلوبك، لغتك، قاعدة «اشرح قبل أن تعدل»، حظر حذف ملفات دون سؤال، حظر وضع الأسرار في الشيفرة) — الهيكلة الكاملة والتفصيل في اليوم 8.", "type": "build", "xp": 8, "pd": 2, "evidence": false}, {"id": "d2-2", "label": "المخرج", "t": "مستودع شغال + سكربت بايثون + أوامر التيرمينال بقت عادة + أول نسخة من CLAUDE.md.", "type": "output", "xp": 12, "pd": 2, "evidence": false}], "info": [], "pd": 2}, {"id": "d3", "label": "اليوم 3 — قواعد الأمان والميزانية", "fold": true, "items": [{"id": "d3-0", "label": "تعلّم", "t": "ليه الساندبوكس مهم (الوكيل بينفّذ أوامر بصلاحياتك، وأي تعليمة محقونة في ملف أو صفحة ممكن تقرأ مفاتيحك). قاعدة \"الإنسان يراجع قبل ما أي حاجة تطلع\". الفرق بين الحتمي (هوك أو قاعدة رفض) وغير الحتمي (تعليمة في نص).", "type": "learn", "xp": 5, "pd": 3, "evidence": false}, {"id": "d3-1", "label": "بناء", "t": "اكتب قائمة أمانك الشخصية (مفاتيح في ملفات منفصلة بصلاحيات مقيدة، مفيش مفاتيح في الملاحظات، مفيش أوامر خطيرة من غير مراجعة). احسب ميزانيتك من جدول التكاليف المعدّل فوق.", "type": "build", "xp": 8, "pd": 3, "evidence": false}, {"id": "d3-2", "label": "الخيوط", "t": "ابدأ قائمة الـ 10 أسماء الحقيقية من شبكة معارفك.", "type": "thread", "xp": 8, "pd": 3, "evidence": false}, {"id": "d3-3", "label": "المخرج", "t": "قائمة أمان مكتوبة في المستودع + ميزانية 3 شهور محسوبة.", "type": "output", "xp": 12, "pd": 3, "evidence": false}], "info": [], "pd": 3}, {"id": "boss0", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss0", "t": "الحسابات، التيرمينال، جيت، قواعد الأمان، الميزانية — الدليل: رابط المستودع فيه قائمة الأمان + الميزانية", "type": "boss", "xp": 60, "pd": 3, "evidence": true}]}]}, {"id": "p1", "kind": "phase", "label": "المرحلة 1", "title": "المرحلة 1 — كلود كود بعمق", "short": "كلود كود بعمق", "range": "الأيام 4–27", "note": "", "groups": [{"id": "d4", "label": "اليوم 4 — (اندمج في اليوم 5)", "fold": true, "items": [], "info": ["إنت شغال بكلود كود من اليوم 1، فاللي فاضل من اليوم ده هو وضع الخطة بس، وبقى في أول اليوم 5."]}, {"id": "d5", "label": "اليوم 5 — المشروع 1 (1/3): أداة شخصية", "fold": true, "items": [{"id": "d5-0", "label": "تعلّم", "t": "نص ساعة وضع الخطة (/plan أو Shift+Tab: استكشف ← خطط ← وافق ← نفّذ)، ونص ساعة إزاي تطلب من الوكيل شغل صح (هدف واضح، سياق كافي، معيار نجاح قابل للقياس).", "type": "learn", "xp": 5, "pd": 4, "evidence": false}, {"id": "d5-1", "label": "بناء", "t": "اكتب SPEC.md للمشروع الأول (القانون 11)، وبعدين ابدأ المشروع 1: أداة شخصية مفيدة (منظّم ملفات، أو لوحة متابعة مصاريف، أو تطوير summarize.py لأداة حقيقية). خلّي الوكيل يجمع السياق ويقترح خطة، وأنت تراجعها قبل ما توافق.", "type": "build", "xp": 8, "pd": 4, "evidence": false}, {"id": "d5-2", "label": "المخرج", "t": "هيكل المشروع 1 شغال.", "type": "output", "xp": 12, "pd": 4, "evidence": false}], "info": [], "pd": 4}, {"id": "d6", "label": "اليوم 6 — المشروع 1 (2/3): البناء والاختبار", "fold": true, "items": [{"id": "d6-0", "label": "بناء", "t": "كمّل بناء المشروع 1. اطلب اختبارات (أو تحقق يدوي واضح). كل مرة الوكيل يقول \"خلصت\"، اطلب الدليل (ناتج الاختبار، لقطة، ملف ناتج). ولو للمشروع واجهة، اعمل جولة تحقق بصري واحدة موثقة: ابنِ ← التقط لقطة لنتيجتك ← قارن ← اكتب الفروق قائمة مرقمة ← أصلحها دفعة واحدة ← أعد التصوير.", "type": "build", "xp": 8, "pd": 5, "evidence": false}, {"id": "d6-1", "label": "المخرج", "t": "المشروع 1 شغال ومتحقق منه + جولة تحقق بصري موثقة (لو فيه واجهة).", "type": "output", "xp": 12, "pd": 5, "evidence": false}], "info": [], "pd": 5}, {"id": "d7", "label": "اليوم 7 — المشروع 1 (3/3): التوثيق والنشر", "fold": true, "items": [{"id": "d7-0", "label": "بناء", "t": "اكتب README للمشروع (بيعمل إيه، إزاي يشتغل، إزاي يتثبّت). ارفعه على جيت هاب.", "type": "build", "xp": 8, "pd": 6, "evidence": false}, {"id": "d7-1", "label": "الخيوط", "t": "أول منشور ميديا: بوست قصير بالعربي عن المشروع (المشكلة ← اللي بنيته ← لقطة) على المنصة اللي اخترتها.", "type": "thread", "xp": 8, "pd": 6, "evidence": false}, {"id": "d7-2", "label": "المخرج", "t": "مشروع 1 منشور على جيت هاب + README + رابط أول منشور.", "type": "ship", "xp": 25, "pd": 6, "evidence": true}], "info": [], "pd": 6}, {"id": "d8", "label": "اليوم 8 — ملف CLAUDE.md", "fold": true, "items": [{"id": "d8-0", "label": "تعلّم", "t": "إنت كتبت أول نسخة في اليوم 2. النهارده الهيكلة: الملف بيتقري في كل جلسة، فاكتبه قصير (أقل من 200 سطر): أوامر الاختبار والفحص بالظبط، الأنماط المضللة، القرارات اللي مش في الكود، الحاجات اللي اتصححت مرتين. المستويات: شخصي (~/.claude/CLAUDE.md)، ومشروع (./CLAUDE.md)، وشخصي مخفي (CLAUDE.local.md). وملف AGENTS.md بيتقري بس لو مفيش CLAUDE.md.", "type": "learn", "xp": 5, "pd": 7, "evidence": false}, {"id": "d8-1", "label": "بناء", "t": "قسّم ملفك لشخصي ومشروع. جرّب: امسح السياق وابدأ جلسة جديدة، وشوف الوكيل ملتزم بالملف ولا لأ.", "type": "build", "xp": 8, "pd": 7, "evidence": false}, {"id": "d8-2", "label": "المخرج", "t": "CLAUDE.md شخصي + CLAUDE.md لمشروع 1 في المستودع.", "type": "output", "xp": 12, "pd": 7, "evidence": false}], "info": [], "pd": 7}, {"id": "d9", "label": "اليوم 9 — المشروع 2 (1/3): وضع الخطة", "fold": true, "items": [{"id": "d9-0", "label": "تعلّم", "t": "وضع الخطة (/plan أو Shift+Tab): استكشاف للقراءة بس ← اقتراح خطة ← موافقة ← تنفيذ. القاعدة: استكشف ← خطط ← نفّذ. وتخطّى التخطيط بس في التعديلات اللي من سطر واحد.", "type": "learn", "xp": 5, "pd": 8, "evidence": false}, {"id": "d9-1", "label": "بناء", "t": "ابدأ المشروع 2: تطبيق ويب صغير (مثلًا: صفحة هبوط لخدمة، أو أداة ويب بسيطة). خلّي الوكيل يستكشف ويقترح خطة، وراجع الخطة بنفسك قبل الموافقة.", "type": "build", "xp": 8, "pd": 8, "evidence": false}, {"id": "d9-2", "label": "المخرج", "t": "خطة المشروع 2 موافق عليها ومكتوبة.", "type": "output", "xp": 12, "pd": 8, "evidence": false}], "info": [], "pd": 8}, {"id": "d10", "label": "اليوم 10 — المشروع 2 (2/3): التنفيذ من الخطة", "fold": true, "items": [{"id": "d10-0", "label": "بناء", "t": "نفّذ الخطة المعتمدة. لو الوكيل خرج عن الخطة، وقّفه ورجّعه ليها. اختبر كل جزء لوحده قبل ما تكمل.", "type": "build", "xp": 8, "pd": 9, "evidence": false}, {"id": "d10-1", "label": "المخرج", "t": "المشروع 2 شغال حسب الخطة.", "type": "output", "xp": 12, "pd": 9, "evidence": false}], "info": [], "pd": 9}, {"id": "d11", "label": "اليوم 11 — المشروع 2 (3/3): التحقق وحلقة المراجعة", "fold": true, "items": [{"id": "d11-0", "label": "بناء", "t": "تحقق شامل (اختبارات + مراجعة يدوية). استخدم /code-review على الشغل. وركّب clean-code-guard وtest-guard من guard-skills (أحمد نجدي) وشغّلهم على الـ diff. اقرا ملف أنماط الفشل الـ 15 بتاع clean-code-guard، وعلّم على اللي لقيته في كودك. صلّح اللي طلع، وانشر على جيت هاب مع README.", "type": "build", "xp": 8, "pd": 10, "evidence": false}, {"id": "d11-1", "label": "المخرج", "t": "مشروع 2 منشور + مراجعة موثقة (ناتج الـ guards في الـ PR أو الـ README).", "type": "ship", "xp": 25, "pd": 10, "evidence": true}], "info": [], "pd": 10}, {"id": "d12", "label": "اليوم 12 — المهارات (1/2): اكتب أول مهارة", "fold": true, "items": [{"id": "d12-0", "label": "تعلّم", "t": "المهارة = مجلد فيه SKILL.md (مقدمة YAML + تعليمات) + سكربتات ومراجع اختيارية. الكشف التدريجي: البيانات الوصفية (~100 توكن) بتتحمل دايمًا، والجسم (أقل من 5,000 توكن) بس لما يتفعّل، والملفات بتتحمل عند الطلب. وكود السكربت مش بيدخل السياق، اللي بيدخل ناتجه بس. الوصف هو الزناد: ابدأ بحالة الاستخدام + \"استخدم لما...\". المسارات: ~/.claude/skills/ و.claude/skills/.", "type": "learn", "xp": 5, "pd": 11, "evidence": false}, {"id": "d12-1", "label": "بناء", "t": "اكتب المهارة 1: عروض HTML التفاعلية بطريقة شريف عبد المنعم (موضوع + جمهور ← عرض HTML متحرك مكتفٍ بذاته).", "type": "build", "xp": 8, "pd": 11, "evidence": false}, {"id": "d12-2", "label": "الخيوط", "t": "انشر أول عرض تفاعلي بالعربي (عن مفهوم AI بتشرحه) كمحتوى للجمهور.", "type": "thread", "xp": 8, "pd": 11, "evidence": false}, {"id": "d12-3", "label": "المخرج", "t": "مهارة 1 شغالة + رابط أول عرض منشور.", "type": "ship", "xp": 25, "pd": 11, "evidence": true}], "info": [], "pd": 11}, {"id": "d13", "label": "اليوم 13 — المهارات (2/2): مهارة سير عملك", "fold": true, "items": [{"id": "d13-0", "label": "تعلّم", "t": "ربط المهارات (لحد 6 مهارات في رسالة واحدة)، والمهارة اليدوية بس (disable-model-invocation: true، للنشر والإرسال والتوزيع)، والمهارة في وكيل فرعي (context: fork). الأوامر المخصصة اندمجت في المهارات، والمهارة بتكسب لو حصل تعارض.", "type": "learn", "xp": 5, "pd": 12, "evidence": false}, {"id": "d13-1", "label": "بناء", "t": "اكتب المهارة 2: سير عملك الخاص. اقتراح: \"مسودة منشور بالعربي ← مراجعة الحقائق ← نسخة قصيرة ← تجهيز للنشر\" (مهارة يدوية بس، لأنها نشر). دي هتشغّل خيط الميديا كل أسبوع.", "type": "build", "xp": 8, "pd": 12, "evidence": false}, {"id": "d13-2", "label": "المخرج", "t": "مهارة 2 شغالة وبتستخدمها في منشورات الأسبوع.", "type": "ship", "xp": 25, "pd": 12, "evidence": true}], "info": [], "pd": 12}, {"id": "d14", "label": "اليوم 14 — الوكلاء الفرعيون (1/2): الشغل المتوازي", "fold": true, "items": [{"id": "d14-0", "label": "تعلّم", "t": "الوكيل الفرعي بيعيش في نافذة سياق خاصة بيه ويرجع ملخص. استخدمه للاستكشاف المتوازي، والتحقيق المطوّل، والمراجعة بسياق جديد (مراجع مشافش المحادثة مش هيتأثر بالتفكير اللي أنتج الكود).", "type": "learn", "xp": 5, "pd": 13, "evidence": false}, {"id": "d14-1", "label": "بناء", "t": "شغّل 3 وكلاء فرعيين متوازيين على مشكلة واحدة (استكشاف + بناء + مراجعة). قارن النتايج.", "type": "build", "xp": 8, "pd": 13, "evidence": false}, {"id": "d14-2", "label": "المخرج", "t": "أول شغل متوازي ناجح + فهمت إمتى تستخدم الوكيل الفرعي.", "type": "output", "xp": 12, "pd": 13, "evidence": false}], "info": [], "pd": 13}, {"id": "d15", "label": "اليوم 15 — الوكلاء الفرعيون (2/2): المشروع 3", "fold": true, "items": [{"id": "d15-0", "label": "بناء", "t": "المشروع 3: بناء متعدد الوكلاء — بانٍ + مراجع + باحث بيشتغلوا متوازي على نفس المهمة، والمراجع بسياق جديد تمامًا. وثّق مين عمل إيه.", "type": "build", "xp": 8, "pd": 14, "evidence": false}, {"id": "d15-1", "label": "المخرج", "t": "مشروع 3 منشور + طريقة عمل متوازية موثقة.", "type": "ship", "xp": 25, "pd": 14, "evidence": true}], "info": [], "pd": 14}, {"id": "d16", "label": "اليوم 16 — MCP (1/2): وصّل كلود بشغلك الحقيقي", "fold": true, "items": [{"id": "d16-0", "label": "تعلّم", "t": "MCP = بروتوكول مفتوح بيربط النماذج بالأنظمة (مضيف/عميل/سيرفر). claude mcp add، وملف .mcp.json للمشروع. نصيحة رسمية: لو فيه أداة سطر أوامر (gh --help) فهي أسهل من MCP غالبًا. واطفِ السيرفرات اللي مش محتاجها — أسماؤها وتعليماتها بتاكل السياق.", "type": "learn", "xp": 5, "pd": 15, "evidence": false}, {"id": "d16-1", "label": "بناء", "t": "وصّل سيرفرات MCP حقيقية (جيت هاب، ملفات، مستندات). جرّب الوكيل يقرأ من نظام حقيقي وينفّذ عليه.", "type": "build", "xp": 8, "pd": 15, "evidence": false}, {"id": "d16-2", "label": "المخرج", "t": "3 سيرفرات MCP شغالة مع كلود كود.", "type": "output", "xp": 12, "pd": 15, "evidence": false}], "info": [], "pd": 15}, {"id": "d17", "label": "اليوم 17 — MCP (2/2): المشروع 4", "fold": true, "items": [{"id": "d17-0", "label": "بناء", "t": "المشروع 4: ابنِ سيرفر MCP بنفسك (مثلًا: سيرفر بيانات شغل — يقرأ من ملفات/جداول ويعرّض أدوات). استخدمه من كلود كود. وثّق الأدوات اللي بيعرّضها.", "type": "build", "xp": 8, "pd": 16, "evidence": false}, {"id": "d17-1", "label": "المخرج", "t": "سيرفر MCP خاص بيك شغال + توثيق أدواته.", "type": "output", "xp": 12, "pd": 16, "evidence": false}], "info": [], "pd": 16}, {"id": "d18", "label": "اليوم 18 — الهوكس والإعدادات (1/2): القواعد الحتمية", "fold": true, "items": [{"id": "d18-0", "label": "تعلّم", "t": "الفرق الحاسم: التعليمة/المهارة = غير حتمية (النموذج غالبًا بيلتزم، بس مش مضمون). الهوك/قاعدة الرفض/الإعداد المُدار = حتمية (الهيكل بينفّذها كل مرة). الأحداث: PreToolUse (ممكن يمنع — كود خروج 2 = رفض)، PostToolUse، Stop (كود 2 بيرجّع الوكيل يشتغل — مثلًا: فرض نجاح الفحص)، SessionStart، SubagentStop. استخدم الهوكس بس للقواعد اللي مينفعش تتكسر أبدًا (ممنوع تعديل .env، لازم تنسيق بعد التعديل، ممنوع تخلص بفحص فاشل).", "type": "learn", "xp": 5, "pd": 17, "evidence": false}, {"id": "d18-1", "label": "بناء", "t": "اكتب 3 هوكس حقيقية لمشاريعك (منع تعديل .env، فرض الفحص قبل الإنهاء، تنسيق تلقائي بعد التعديل). جرّب كسرها وشوف المنع شغال.", "type": "build", "xp": 8, "pd": 17, "evidence": false}, {"id": "d18-2", "label": "المخرج", "t": "هوكس حتمية شغالة + فهمت الفرق بين الحتمي وغير الحتمي.", "type": "output", "xp": 12, "pd": 17, "evidence": false}], "info": [], "pd": 17}, {"id": "d19", "label": "اليوم 19 — الساندبوكس والتشغيل بدون واجهة (2/2)", "fold": true, "items": [{"id": "d19-0", "label": "تعلّم", "t": "الساندبوكس مقفول افتراضيًا — شغّله بـ /sandbox. الأوضاع: default وacceptEdits وplan وauto وdontAsk وbypassPermissions (الأخير في حاويات معزولة بس). الصلاحيات بتتقيّم: رفض ← سؤال ← سماح، وأول مطابقة بتكسب.", "type": "learn", "xp": 5, "pd": 18, "evidence": false}, {"id": "d19-1", "label": "بناء", "t": "شغّل الساندبوكس وجرّب حدوده. وبعدين التشغيل بدون واجهة: claude -p \"...\" مع --max-budget-usd كسقف تكلفة، وتابع التكلفة بـ /cost و/usage.", "type": "build", "xp": 8, "pd": 18, "evidence": false}, {"id": "d19-2", "label": "المخرج", "t": "ساندبوكس شغال + أول تشغيل headless بسقف تكلفة.", "type": "output", "xp": 12, "pd": 18, "evidence": false}], "info": [], "pd": 18}, {"id": "d20", "label": "اليوم 20 — Agent SDK والإضافات: المشروع 5", "fold": true, "items": [{"id": "d20-0", "label": "تعلّم", "t": "الـ SDK بيخليك تبني وكلاء مخصصة على نفس أدوات كلود كود. الإضافات (plugins) بتجمّع مهارات + وكلاء + هوكس + MCP من متجر (/plugin).", "type": "learn", "xp": 5, "pd": 19, "evidence": false}, {"id": "d20-1", "label": "بناء", "t": "المشروع 5: غلّف سير عمل كامل كوكيل قابل لإعادة الاستخدام (مثلًا: وكيل \"تجهيز عميل جديد\" — يقرأ بيانات العميل، يجهّز الملفات، يطلع تقرير أولي).", "type": "build", "xp": 8, "pd": 19, "evidence": false}, {"id": "d20-2", "label": "المخرج", "t": "مشروع 5 + أول وكيل مخصص قابل لإعادة الاستخدام.", "type": "output", "xp": 12, "pd": 19, "evidence": false}], "info": [], "pd": 19}, {"id": "d21", "label": "اليوم 21 — المشروع 6: تطبيق كامل من الأول للآخر", "fold": true, "items": [{"id": "d21-0", "label": "بناء", "t": "المشروع 6: تطبيق كامل (واجهة + قاعدة بيانات + اختبارات) باستخدام كل اللي اتعلمته: خطة الأول، ومهارات، ووكلاء فرعيين، ومراجعة مستقلة، وهوكس، وساندبوكس. اختاره بحيث يبقى قاعدة الديمو بتاع الخدمات: أداة لشركة صغيرة (استفسارات، أو حجوزات، أو تقارير) شغالة على بيانات تجريبية. ولو النيش ظهر من مكالمات الاستكشاف، ابنيه على مشكلته.", "type": "build", "xp": 8, "pd": 20, "evidence": false}, {"id": "d21-1", "label": "المخرج", "t": "مشروع 6 منشور وموثّق + شغال على بيانات تجريبية.", "type": "ship", "xp": 25, "pd": 20, "evidence": true}], "info": [], "pd": 20}, {"id": "d22", "label": "اليوم 22 — البيع يبدأ: غلّف خدماتك", "fold": true, "items": [{"id": "d22-0", "label": "تعلّم", "t": "3 خدمات تقدر تبيعها: (1) أتمتة عملية واحدة (n8n + كلود)، (2) أداة مخصصة، (3) تدقيق + إصلاح. لكل خدمة: هتسلّم إيه، في قد إيه، وبكام. الأسعار بتتحط من المكالمات ومن أسعار 5 منافسين حقيقيين بتلاقيهم، مش من دماغك.", "type": "learn", "xp": 5, "pd": 21, "evidence": false}, {"id": "d22-1", "label": "بناء", "t": "صفحة الخدمات بالإنجليزي وبلغة السوق اللي بتستهدفه: وصف كل خدمة + أمثلة من مشاريعك + الأسعار. ومعرض أعمال (روابط جيت هاب + لقطات). وابدأ بوابة تضارب المصالح: لو ليك شغل تاني، اقرا عقودك واكتب البنود اللي ليها علاقة (عدم المنافسة، وتضارب المصالح، والحصرية)، وحدد مين هتسأله.", "type": "build", "xp": 8, "pd": 21, "evidence": false}, {"id": "d22-2", "label": "المخرج", "t": "رابط صفحة الخدمات + معرض الأعمال + ورقة بنود العقود (للبوابة).", "type": "ship", "xp": 25, "pd": 21, "evidence": true}], "info": [], "pd": 21}, {"id": "d23", "label": "اليوم 23 — المنصات: Upwork وFiverr", "fold": true, "items": [{"id": "d23-0", "label": "تعلّم", "t": "درس اختبار وكيل الشغل الحر (إسلام يوسف): الوكيل بيجهّز أوصاف وعروض، بس التسجيل والمطالبة بالشغل والتحقق من الهوية بتوقف على الإنسان. فالوكيل مساعد، مش بديل.", "type": "learn", "xp": 5, "pd": 22, "evidence": false}, {"id": "d23-1", "label": "بناء", "t": "ظبّط بروفايل Upwork وFiverr (بالإنجليزي، وبأي خبرات سابقة عندك + الأتمتة). اكتب 3 قوالب عروض، والوكيل يخصّصها لكل شغلانة، وأنت تراجع وتبعت بنفسك.", "type": "build", "xp": 8, "pd": 22, "evidence": false}, {"id": "d23-2", "label": "المخرج", "t": "رابط البروفايلات + 3 قوالب عروض + أول 3 عروض مبعوتة.", "type": "ship", "xp": 25, "pd": 22, "evidence": true}], "info": [], "pd": 22}, {"id": "d24", "label": "اليوم 24 — الوصول المباشر للشركات", "fold": true, "items": [{"id": "d24-0", "label": "تعلّم", "t": "إزاي تختار الشركات (صغيرة، 5–50 موظف، عندها عمليات يدوية واضحة). وإزاي تكتب إيميل تواصل قصير: مشكلة محددة شفتها عندهم + حل محدد + عرض ديمو.", "type": "learn", "xp": 5, "pd": 23, "evidence": false}, {"id": "d24-1", "label": "بناء", "t": "قائمة 20 شركة صغيرة في السوق اللي بتستهدفه (من غير أي قطاع فيه تضارب مصالح لحد ما البوابة تخلص). إيميل واحد، تخصّصه لأول 5، وتبعتهم بنفسك.", "type": "build", "xp": 8, "pd": 23, "evidence": false}, {"id": "d24-2", "label": "المخرج", "t": "قائمة 20 شركة + 5 رسايل مبعوتة (مسجّلة في جدول المتابعة).", "type": "output", "xp": 12, "pd": 23, "evidence": false}], "info": [], "pd": 23}, {"id": "d25", "label": "اليوم 25 — المشروع 7: ديمو حي على بيانات تجريبية (مش عقد)", "fold": true, "items": [{"id": "d25-0", "label": "بناء", "t": "حضّر المشروع 6 كـ ديمو حي لعملية واحدة على بيانات تجريبية، ومعاه حزمة الأمان الدنيا شغالة (موافقة بشرية، حد صرف، تنبيه، نسخة احتياطية، مفاتيح منفصلة). سجّل فيديو 2–3 دقايق. ولو جات شغلانة مدفوعة صغيرة من Upwork أو التواصل، نفّذها بدل الديمو.", "type": "build", "xp": 8, "pd": 24, "evidence": false}, {"id": "d25-1", "label": "المخرج", "t": "رابط فيديو الديمو + الحزمة شغالة (أو أول تسليم مدفوع لو جه).", "type": "ship", "xp": 25, "pd": 24, "evidence": true}], "info": ["مفيش عقد تسليم في المرحلة دي. العقد بيتمضي بعد ما العميل يشوف الديمو شغال (المرحلة 8)."], "pd": 24}, {"id": "d26", "label": "اليوم 26 — جمع الرأي على الديمو", "fold": true, "items": [{"id": "d26-0", "label": "بناء", "t": "اعرض الفيديو على 3 من الناس اللي كلمتهم في مكالمات الاستكشاف. سجّل ردودهم بكلامهم هم، واعتراضاتهم، وهل حد قال \"عايز ده\". صلّح أكبر ملاحظتين. ولو فيه شغل مدفوع اتسلّم، اطلب تقييم مكتوب وسجّل الإيراد في COSTS.md.", "type": "build", "xp": 8, "pd": 25, "evidence": false}, {"id": "d26-1", "label": "المخرج", "t": "3 ردود مكتوبة على الديمو (أو تقييم عميل + أول إيراد).", "type": "output", "xp": 12, "pd": 25, "evidence": false}], "info": [], "pd": 25}, {"id": "d27", "label": "اليوم 27 — مراجعة المرحلة 1", "fold": true, "items": [{"id": "d27-0", "label": "بناء", "t": "جرد مهاراتك (المهارات، والهوكس، وسيرفرات MCP، والـ guards). راجع التكلفة الفعلية مقابل الميزانية. وقرّر بدليل: تشترك في تشات جي بي تي بلس شهر واحد للمرحلة الجاية؟ الدليل هو إن المراجعة بموديلين بتمسك أخطاء مش بيمسكها موديل واحد.", "type": "build", "xp": 8, "pd": 26, "evidence": false}, {"id": "d27-1", "label": "المخرج", "t": "تقرير مرحلة قصير في المستودع + قرار الاشتراك.", "type": "output", "xp": 12, "pd": 26, "evidence": false}], "info": [], "pd": 26}, {"id": "boss1", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss1", "t": "قلب المنهج: 7 مشاريع، والبيع من اليوم 22 — الدليل: روابط المشاريع 1–6 + فيديو الديمو", "type": "boss", "xp": 60, "pd": 26, "evidence": true}]}]}, {"id": "p2", "kind": "phase", "label": "المرحلة 2", "title": "المرحلة 2 — كودكس: التفويض والمراجعة بموديلين", "short": "كودكس: التفويض والمراجعة بموديلين", "range": "الأيام 28–33", "note": "الهدف: مفيش كود يطلع لعميل من غير مراجع مستقل. وتتعلم تفوّض التنفيذ وتفضل أنت صاحب المراجعة والكوميت (نمط أحمد نجدي).", "groups": [{"id": "d28", "label": "اليوم 28 — التثبيت والفرق الأساسي", "fold": true, "items": [{"id": "d28-0", "label": "تعلّم", "t": "كودكس = CLI من أوبن أي آي، بيشتغل باشتراك تشات جي بي تي بلس. الفرق الجوهري عن كلود كود: الساندبوكس شغال افتراضيًا والشبكة مقفولة افتراضيًا. وملف التعليمات AGENTS.md.", "type": "learn", "xp": 5, "pd": 27, "evidence": false}, {"id": "d28-1", "label": "بناء", "t": "اشترك بلس (شهر واحد) وثبّت كودكس. نفّذ مهمة صغيرة على مشروعك الأول، وقارن أسلوبه بكلود كود.", "type": "build", "xp": 8, "pd": 27, "evidence": false}, {"id": "d28-2", "label": "المخرج", "t": "كودكس شغال + ملاحظة مقارنة قصيرة في المستودع.", "type": "output", "xp": 12, "pd": 27, "evidence": false}], "info": [], "pd": 27}, {"id": "d29", "label": "اليوم 29 — نقل المهارات", "fold": true, "items": [{"id": "d29-0", "label": "تعلّم", "t": "مهارات كودكس بنفس صيغة SKILL.md، فمهاراتك بتتنقل بنسخة الملف مع تعديلات بسيطة.", "type": "learn", "xp": 5, "pd": 28, "evidence": false}, {"id": "d29-1", "label": "بناء", "t": "انقل أفضل مهارة ليك لكودكس، واكتب AGENTS.md قصير لمشروعك.", "type": "build", "xp": 8, "pd": 28, "evidence": false}, {"id": "d29-2", "label": "المخرج", "t": "مهارة منقولة شغالة + AGENTS.md.", "type": "output", "xp": 12, "pd": 28, "evidence": false}], "info": [], "pd": 28}, {"id": "d30", "label": "اليوم 30 — المراجعة بموديلين (debate-review)", "fold": true, "items": [{"id": "d30-0", "label": "تعلّم", "t": "ليه المراجع المستقل مهم: المراجع اللي شاف المحادثة الأصلية بيتأثر بالتفكير اللي أنتج الكود. وفكرة debate-review من review-skills: موديل بيراجع، والتاني بيحاول يهدم ملاحظاته، وبعدين قرار نهائي.", "type": "learn", "xp": 5, "pd": 29, "evidence": false}, {"id": "d30-1", "label": "بناء", "t": "افتح PR على المشروع 6، وشغّل مراجعة بموديلين (كلود كود + كودكس)، صلّح اللي اتأكد، ورجّعه للتأكيد. وفي نفس الوقت ادّي مهمة صغيرة للاتنين وقارن (ده كان اليوم 31).", "type": "build", "xp": 8, "pd": 29, "evidence": false}, {"id": "d30-2", "label": "المخرج", "t": "رابط PR فيه المراجعة بموديلين + جدول قرار \"مين لإيه\".", "type": "ship", "xp": 25, "pd": 29, "evidence": true}], "info": [], "pd": 29}, {"id": "d31", "label": "اليوم 31 — (اندمج في اليوم 30)", "fold": true, "items": [], "info": [""]}, {"id": "d32", "label": "اليوم 32 — التفويض بعقد + MCP وثغرة الساندبوكس", "fold": true, "items": [{"id": "d32-0", "label": "تعلّم", "t": "نمط delegate-skills: الـ brief هو العقد (الهدف، السياق، التغيير، الممنوع لمسه، البوابات). تقرير الوكيل ادعاء، فاقرا الـ diff مقابل الـ brief وشغّل الاختبارات بنفسك، واتأكد إن الاختبارات اشتغلت فعلًا (مش صفر اختبار). وكمان: سيرفرات MCP اللي بتشتغل عبر stdio في كودكس بتشتغل بره الساندبوكس، فاستخدم سيرفرات موثوقة بس.", "type": "learn", "xp": 5, "pd": 30, "evidence": false}, {"id": "d32-1", "label": "بناء", "t": "فوّض مهمة حقيقية لكودكس بـ brief مكتوب، وراجع وادمج بنفسك. ووصّل سيرفر MCP بتاعك وراجع إعدادات الأمان.", "type": "build", "xp": 8, "pd": 30, "evidence": false}, {"id": "d32-2", "label": "الخيوط", "t": "منشور أو فيديو قصير بالعربي: \"إزاي بخلّي موديلين يراجعوا بعض\".", "type": "thread", "xp": 8, "pd": 30, "evidence": false}, {"id": "d32-3", "label": "المخرج", "t": "brief + PR متدمج بمراجعتك + رابط المنشور.", "type": "ship", "xp": 25, "pd": 30, "evidence": true}], "info": [], "pd": 30}, {"id": "d33", "label": "اليوم 33 — (اندمج في اليوم 32)", "fold": true, "items": [], "info": ["مراجعة كودكس السحابية مش محتاجها قبل ما يبقى فيه فريق أو عميل بكود."]}, {"id": "boss2", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss2", "t": "البنّاء التاني والمراجعة المستقلة (4 أيام بعد الدمج) — الدليل: رابط PR فيه مراجعة بموديلين + brief التفويض", "type": "boss", "xp": 60, "pd": 30, "evidence": true}]}]}, {"id": "p3", "kind": "phase", "label": "المرحلة 3", "title": "المرحلة 3 — البحث والمحتوى: محرك الميديا", "short": "البحث والمحتوى: محرك الميديا", "range": "الأيام 34–37", "note": "الهدف: عامل بحث بيجيب أدلة (مش آراء) لقرار المنتج، ومحرك محتوى أسبوعي للجمهور العربي. جروك بقى اختياري وبيتقيّم بالبروتوكول في اليوم 36.", "groups": [{"id": "d34", "label": "اليوم 34 — عامل البحث: دليل الطلب على المنتج", "fold": true, "items": [{"id": "d34-0", "label": "تعلّم", "t": "البحث بالوكيل (كلود + بحث الويب) وقاعدة التحقق: أي رقم بيتأكد من مصدر أصلي قبل ما يدخل قرار أو منشور.", "type": "learn", "xp": 5, "pd": 31, "evidence": false}, {"id": "d34-1", "label": "بناء", "t": "خد أفكار المنتج التلاتة (الأسبوع 2)، ولكل فكرة لاقي 10 منتجات مشابهة بتتباع فعلًا (المنصة، السعر، عدد التقييمات أو المبيعات لو ظاهر، أكتر شكوى في التقييمات). واختار فكرة واحدة بالدليل.", "type": "build", "xp": 8, "pd": 31, "evidence": false}, {"id": "d34-2", "label": "المخرج", "t": "جدول الـ 30 منتج + قرار المنتج مكتوب بسببه، والسعر من متوسط المنافسين.", "type": "output", "xp": 12, "pd": 31, "evidence": false}], "info": [], "pd": 31}, {"id": "d35", "label": "اليوم 35 — محرك المحتوى", "fold": true, "items": [{"id": "d35-0", "label": "تعلّم", "t": "إيقاع مستدام بيغلب الحماس: منشورين في الأسبوع + فيديو قصير كل أسبوعين في الأسابيع اللي فيها وقت أكتر، ومنشور أو اتنين في الأسبوع غير كده.", "type": "learn", "xp": 5, "pd": 32, "evidence": false}, {"id": "d35-1", "label": "بناء", "t": "تقويم 4 أسابيع للمحتوى (مواضيع من شغلك الفعلي في المنهج) + مهارة اليوم 13 تجهّز المسودات.", "type": "build", "xp": 8, "pd": 32, "evidence": false}, {"id": "d35-2", "label": "المخرج", "t": "تقويم مكتوب + 4 مسودات جاهزة.", "type": "output", "xp": 12, "pd": 32, "evidence": false}], "info": [], "pd": 32}, {"id": "d36", "label": "اليوم 36 — بروتوكول تقييم الأدوات (جروك كأول تطبيق)", "fold": true, "items": [{"id": "d36-0", "label": "تعلّم", "t": "البروتوكول الثابت لأي أداة جديدة: (1) إيه المشكلة اللي أدواتي الحالية مش بتحلها؟ (2) جرّب نفس المهمة بالأداتين، (3) قارن الجودة والوقت والتكلفة والأمان، (4) قرار مكتوب: اشترك، أو لأ، أو أجّل.", "type": "learn", "xp": 5, "pd": 33, "evidence": false}, {"id": "d36-1", "label": "بناء", "t": "طبّقه على جروك (بالنسخة المجانية لو متاحة) في مهمة واحدة: بحث على إكس عن اهتمامات جمهورك المستهدف بالـ AI. ولو مطلعش فرق واضح، متشتركش.", "type": "build", "xp": 8, "pd": 33, "evidence": false}, {"id": "d36-2", "label": "المخرج", "t": "مذكرة قرار جروك (نص صفحة) + نتيجة البحث نفسها لتقويم المحتوى.", "type": "output", "xp": 12, "pd": 33, "evidence": false}], "info": [], "pd": 33}, {"id": "d37", "label": "اليوم 37 — المحتوى في الشغل الحقيقي", "fold": true, "items": [{"id": "d37-0", "label": "تعلّم", "t": "النموذج بيغلط في الأرقام والحقائق، فكل مسودة بتعدي على مراجعتك.", "type": "learn", "xp": 5, "pd": 34, "evidence": false}, {"id": "d37-1", "label": "بناء", "t": "راجع المسودات وعدّلها، وانشر منشورين، وسجّل الأرقام بعد 48 ساعة (مشاهدات، ومتابعين جداد، ورسايل).", "type": "build", "xp": 8, "pd": 34, "evidence": false}, {"id": "d37-2", "label": "المخرج", "t": "رابطين منشورين + أول قياس.", "type": "ship", "xp": 25, "pd": 34, "evidence": true}], "info": [], "pd": 34}, {"id": "boss3", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss3", "t": "بحث الطلب للمنتج + محرك المحتوى (جروك اختياري) — الدليل: رابط جدول دليل الطلب + أول منشورين", "type": "boss", "xp": 60, "pd": 34, "evidence": true}]}]}, {"id": "p4", "kind": "phase", "label": "المرحلة 4", "title": "المرحلة 4 — الذاكرة + إطلاق أول منتج رقمي", "short": "الذاكرة + إطلاق أول منتج رقمي", "range": "الأيام 38–41", "note": "الهدف: ذاكرة بالملفات للعملاء والمشاريع (من غير إطار شغل جديد)، وأول منتج رقمي مدفوع منشور. هيرمس بقى اختياري، وبيتقيّم بالبروتوكول لو احتجته.", "groups": [{"id": "d38", "label": "اليوم 38 — الذاكرة بالملفات + بداية المنتج", "fold": true, "items": [{"id": "d38-0", "label": "تعلّم", "t": "الذاكرة = \"أهم حاجة + فهرس\"، مش كل حاجة. نمط MEMORY.md وUSER.md: ملف قصير بيتقري دايمًا، وملفات تفاصيل بتتفتح عند الطلب. وطريقة أحمد نجدي في السلسلة: التخطيط والمواصفات قبل الكود.", "type": "learn", "xp": 5, "pd": 35, "evidence": false}, {"id": "d38-1", "label": "بناء", "t": "اكتب مواصفات المنتج (لمين، بيحل إيه، هيستلم إيه بالظبط، السعر من جدول اليوم 34)، وابدأ البناء.", "type": "build", "xp": 8, "pd": 35, "evidence": false}, {"id": "d38-2", "label": "المخرج", "t": "مواصفات المنتج في المستودع + أول نسخة شغالة.", "type": "output", "xp": 12, "pd": 35, "evidence": false}], "info": [], "pd": 35}, {"id": "d39", "label": "اليوم 39 — بناء المنتج + بوابات الجودة", "fold": true, "items": [{"id": "d39-0", "label": "بناء", "t": "كمّل المنتج. شغّل clean-code-guard وdocs-guard على اللي اتبنى. جرّبه على شخص واحد من الجمهور المستهدف، واكتب أول 3 حاجات وقف عندها.", "type": "build", "xp": 8, "pd": 36, "evidence": false}, {"id": "d39-1", "label": "المخرج", "t": "نسخة 1.0 + ملاحظات التجربة.", "type": "output", "xp": 12, "pd": 36, "evidence": false}], "info": [], "pd": 36}, {"id": "d40", "label": "اليوم 40 — صفحة البيع والدفع", "fold": true, "items": [{"id": "d40-0", "label": "تعلّم", "t": "منصات بيع المنتجات الرقمية بتاخد نسبة من كل بيعة، وبعضها بيتصرف كـ merchant of record (يعني بيتعامل هو مع ضريبة القيمة المضافة). اختار واحدة، وراجع شروطها ونسبتها يوم الاختيار، واتأكد إنها بتحوّل على الحساب المربوط بنشاطك المسجّل.", "type": "learn", "xp": 5, "pd": 37, "evidence": false}, {"id": "d40-1", "label": "بناء", "t": "صفحة المنتج (بالعربي، وبالإنجليزي لو المنتج ينفع للاتنين) + الدفع + اختبار شراء كامل بنفسك.", "type": "build", "xp": 8, "pd": 37, "evidence": false}, {"id": "d40-2", "label": "المخرج", "t": "رابط صفحة منتج شغالة بدفع حقيقي.", "type": "ship", "xp": 25, "pd": 37, "evidence": true}], "info": [], "pd": 37}, {"id": "d41", "label": "اليوم 41 — الإطلاق + ذاكرة العميل", "fold": true, "items": [{"id": "d41-0", "label": "بناء", "t": "الإطلاق: منشور إطلاق + رسالة لكل اللي اتفاعلوا مع محتواك. وفي نص الوقت: ملفات ذاكرة منفصلة لكل عميل (تفضيلاته، قراراته، تاريخه). ده النمط اللي هتستخدمه في المكتب الافتراضي.", "type": "build", "xp": 8, "pd": 38, "evidence": false}, {"id": "d41-1", "label": "المخرج", "t": "رابط الإطلاق + هيكل ذاكرة العملاء. هدف أول بيعة: آخر الأسبوع 8. لو معداش بيعة لحد آخر الأسبوع 9، اعمل 5 محادثات مع مشترين محتملين قبل ما تغيّر أي حاجة في المنتج أو السعر.", "type": "ship", "xp": 25, "pd": 38, "evidence": true}], "info": [], "pd": 38}, {"id": "boss4", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss4", "t": "ذاكرة بالملفات + إطلاق المنتج (هيرمس اختياري) — الدليل: رابط صفحة المنتج شغالة بدفع حقيقي", "type": "boss", "xp": 60, "pd": 38, "evidence": true}]}]}, {"id": "p5", "kind": "phase", "label": "المرحلة 5", "title": "المرحلة 5 — أوبن كلو", "short": "أوبن كلو", "range": "الأيام 42–47", "note": "الهدف: البوابة اللي بتستقبل كل حاجة طول الوقت، وتفرز وتوزّع وترجع بالنتايج — ده قلب المكتب الافتراضي.", "groups": [{"id": "d42", "label": "اليوم 42 — السيرفر والتثبيت", "fold": true, "items": [{"id": "d42-0", "label": "تعلّم", "t": "أوبن كلو = بوابة مجانية مفتوحة المصدر (MIT) بتشتغل على سيرفرك الخاص. Node 24. تيليجرام أسهل قناة. السيرفر المناسب: هيتزنر CX22 (حوالي 3.79–5.50 يورو/شهر) للبداية، CX32 (5–8.50 يورو) لما تكبّر.", "type": "learn", "xp": 5, "pd": 39, "evidence": false}, {"id": "d42-1", "label": "بناء", "t": "استأجر سيرفر هيتزنر CX22. ثبّت أوبن كلو وخلّص معالج الإعداد. وصّل تيليجرام كأول قناة. ابعت أول رسالة للبوابة.", "type": "build", "xp": 8, "pd": 39, "evidence": false}, {"id": "d42-2", "label": "المخرج", "t": "أوبن كلو شغال على سيرفرك + تيليجرام متصل.", "type": "output", "xp": 12, "pd": 39, "evidence": false}], "info": [], "pd": 39}, {"id": "d43", "label": "اليوم 43 — البوابة كموظفة استقبال", "fold": true, "items": [{"id": "d43-0", "label": "تعلّم", "t": "البوابة بتفرز (triage): كل رسالة بتتوجّه لقناة/وكيل/أداة حسب نوعها. الاقتران (pairing) بيحدد مين مسموح له يكلّم البوابة — فعّله من الأول. الموديلات ممكن تتغير لكل قناة (موديل قوي للشغل، وموديل رخيص للردود السريعة).", "type": "learn", "xp": 5, "pd": 40, "evidence": false}, {"id": "d43-1", "label": "بناء", "t": "ظبّط الاقتران والسماحيات. اعمل قاعدة فرز: رسايل العملاء ← قسم معين، رسايل شخصية ← أنت، مهام ← قائمة المهام. جرّب 5 رسايل مختلفة وشوف الفرز صح ولا لأ.", "type": "build", "xp": 8, "pd": 40, "evidence": false}, {"id": "d43-2", "label": "المخرج", "t": "قاعدة فرز شغالة + اقتران مفعّل.", "type": "output", "xp": 12, "pd": 40, "evidence": false}], "info": [], "pd": 40}, {"id": "d44", "label": "اليوم 44 — الكرون والنبض", "fold": true, "items": [{"id": "d44-0", "label": "تعلّم", "t": "الكرون = مهام مجدولة (ملخص صباحي، تذكيرات، تقارير دورية). النبض (heartbeat) كل 30 دقيقة: البوابة بتفحص لو فيه حاجة مستنية (مش لازم تشغّل حاجة تقيلة — بس فحص خفيف).", "type": "learn", "xp": 5, "pd": 41, "evidence": false}, {"id": "d44-1", "label": "بناء", "t": "اعمل 3 مهام مجدولة: ملخص صباحي (7 صباحًا)، تذكير مهام (ظهرًا)، تقرير يومي (9 مساءً). جرّبها ليوم كامل.", "type": "build", "xp": 8, "pd": 41, "evidence": false}, {"id": "d44-2", "label": "المخرج", "t": "3 مهام مجدولة شغالة.", "type": "output", "xp": 12, "pd": 41, "evidence": false}], "info": [], "pd": 41}, {"id": "d45", "label": "اليوم 45 — يوم التصليب الأمني + قرار نكمل ولا لأ", "fold": true, "items": [{"id": "d45-0", "label": "تعلّم", "t": "أخطر حاجة في أوبن كلو: الساندبوكس مقفول افتراضيًا، والوصول للملفات مفتوح افتراضيًا، ومفيش قائمة رفض للأدوات، والمفاتيح بتتخزن نص صريح، والحقن (prompt injection) مشكلة معترف بيها رسميًا ومش محلولة. فالتصليب مش اختياري، ده شرط قبل أي عميل.", "type": "learn", "xp": 5, "pd": 42, "evidence": false}, {"id": "d45-1", "label": "بناء", "t": "• شغّل الساندبوكس، وقيّد الوصول للملفات على مجلد الشغل بس\n• اعمل ملف أدوات (tool profile) فيه الأدوات اللي محتاجها بس، والباقي مقفول\n• شغّل security audit وصلّح اللي يطلع\n• استخدم Tailscale للوصول للسيرفر، ومتفتحش البوابة على 0.0.0.0 أبدًا\n• كل مفتاح في ملف منفصل بصلاحيات مقيدة\n• مهارات الطرف التالت من ClawHub: اقرا الكود قبل ما تفعّلها", "type": "build", "xp": 8, "pd": 42, "evidence": false}, {"id": "d45-2", "label": "القرار", "t": "لو التقرير مش نضيف بعد التصليب، البوابة في المكتب الافتراضي بتبقى n8n + تيليجرام بدل أوبن كلو.", "type": "build", "xp": 8, "pd": 42, "evidence": false}, {"id": "d45-3", "label": "المخرج", "t": "تقرير security audit + قرار مكتوب (أوبن كلو ولا n8n).", "type": "output", "xp": 12, "pd": 42, "evidence": false}], "info": [], "pd": 42}, {"id": "d46", "label": "اليوم 46 — توجيه الوكلاء من أوبن كلو", "fold": true, "items": [{"id": "d46-0", "label": "تعلّم", "t": "نمط \"المايسترو واللاعبين\": أوبن كلو بيوجّه، وكلود كود وكودكس بيشتغلوا كوكلاء فرعيين (headless) بمهام مكتوبة. المايسترو بيستلم النتيجة ويراجعها ويرجعها لصاحبها.", "type": "learn", "xp": 5, "pd": 43, "evidence": false}, {"id": "d46-1", "label": "بناء", "t": "جرّب التوجيه: ابعت رسالة لتيليجرام تطلب مهمة برمجية → أوبن كلو يوجّهها لكلود كود (headless) → يرجع النتيجة → يرد عليك في تيليجرام. وثّق الدورة كاملة.", "type": "build", "xp": 8, "pd": 43, "evidence": false}, {"id": "d46-2", "label": "المخرج", "t": "دورة توجيه كاملة شغالة (تيليجرام → أوبن كلو → كلود كود → رد).", "type": "output", "xp": 12, "pd": 43, "evidence": false}], "info": [], "pd": 43}, {"id": "d47", "label": "اليوم 47 — المنسّق: اختبار شامل", "fold": true, "items": [{"id": "d47-0", "label": "بناء", "t": "5 سيناريوهات (سؤال، مهمة برمجية، مهمة بحث، تذكير، طلب تقرير)، وكل سيناريو لازم يعدي من الاستقبال للفرز للتنفيذ للرد. سجّل التكلفة والوقت.", "type": "build", "xp": 8, "pd": 44, "evidence": false}, {"id": "d47-1", "label": "الخيوط", "t": "منشور: \"منسّق شغال 24 ساعة، والتكلفة الحقيقية\".", "type": "thread", "xp": 8, "pd": 44, "evidence": false}, {"id": "d47-2", "label": "المخرج", "t": "تقرير تكلفة ووقت + رابط المنشور.", "type": "ship", "xp": 25, "pd": 44, "evidence": true}], "info": [], "pd": 44}, {"id": "boss5", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss5", "t": "المنسّق 24 ساعة + التصليب الأمني + قرار نكمل بيه ولا لأ — الدليل: تقرير security audit + قرار البوابة مكتوب", "type": "boss", "xp": 60, "pd": 44, "evidence": true}]}]}, {"id": "p6", "kind": "phase", "label": "المرحلة 6", "title": "المرحلة 6 — n8n + جودة الإنتاج", "short": "n8n + جودة الإنتاج", "range": "الأيام 48–53", "note": "الهدف: الصمغ اللي بيربط كل حاجة بأنظمة الشغل الحقيقية — والجودة اللي تخلي الشغل ينفع يتباع لعميل.", "groups": [{"id": "d48", "label": "اليوم 48 — (اندمج في اليوم 49)", "fold": true, "items": [], "info": ["لو عارف أساسيات n8n، أول سير عمل مش محتاج يوم لوحده. لو محتاج تراجع حاجة، ارجع لمعسكر عبدالله هلال أو مسار حسام الدين."]}, {"id": "d49", "label": "اليوم 49 — n8n + واتساب وجيميل وسوبابيس", "fold": true, "items": [{"id": "d49-0", "label": "تعلّم", "t": "n8n بيربط واتساب (عبر Business API، ومحتاج توثيق نشاط تجاري على Meta ممكن ياخد وقت، فاستخدم رقم الاختبار) وجيميل وسوبابيس. وأي خطوة خطيرة (إرسال، دفع، حذف) قبلها موافقة بشرية.", "type": "learn", "xp": 5, "pd": 45, "evidence": false}, {"id": "d49-1", "label": "بناء", "t": "رسالة واردة ← تصنيف ← رد بسيط أو تحويل لإنسان، والمحادثات بتتخزن في سوبابيس.", "type": "build", "xp": 8, "pd": 45, "evidence": false}, {"id": "d49-2", "label": "الخيوط", "t": "بوابة تضارب المصالح تخلص + 10 أسماء حقيقية من أماكن بتشوفها في يومك في 7 أيام (الاسم، المكان، القناة، ليه ده بالذات).", "type": "thread", "xp": 8, "pd": 45, "evidence": false}, {"id": "d49-3", "label": "المخرج", "t": "سير عمل شغال + البوابة مقفولة + الـ 10 أسماء.", "type": "output", "xp": 12, "pd": 45, "evidence": false}], "info": [], "pd": 45}, {"id": "d50", "label": "اليوم 50 — وكيل الإيميل (من مسار حسام الدين)", "fold": true, "items": [{"id": "d50-0", "label": "تعلّم", "t": "وكيل الإيميل: تصنيف الإيميلات (مهم/عادي/سبام) ← مسودة رد ← موافقة بشرية ← إرسال. والوكيل اللي بيصنّف بنفسه (SMART BUILD) ووكيل بيستدعي وكلاء تانيين.", "type": "learn", "xp": 5, "pd": 46, "evidence": false}, {"id": "d50-1", "label": "بناء", "t": "ابنِ وكيل إيميل كامل: جيميل ← تصنيف ← مسودة ← موافقة ← إرسال. جرّبه على إيميلاتك أنت أولًا.", "type": "build", "xp": 8, "pd": 46, "evidence": false}, {"id": "d50-2", "label": "المخرج", "t": "وكيل إيميل شغال بموافقة بشرية.", "type": "output", "xp": 12, "pd": 46, "evidence": false}], "info": [], "pd": 46}, {"id": "d51", "label": "اليوم 51 — أدلة حامد سامي للإنتاج (1): البنية والأمان", "fold": true, "items": [{"id": "d51-0", "label": "تعلّم", "t": "من مكتبة حامد سامي المجانية (22 دليل): هيكل الوكيل (harness)، هندسة السياق (context engineering)، تصميم الأدوات، وأمان MCP. القاعدة: الوكيل اللي بيتكلم مع بيانات عميل لازم يكون معزول عن بيانات عميل تاني — مفيش ذاكرة مشتركة بين العملاء أبدًا.", "type": "learn", "xp": 5, "pd": 47, "evidence": false}, {"id": "d51-1", "label": "بناء", "t": "راجع بنيتك كلها (المنسّق + ملفات الذاكرة + n8n) وطبّق قاعدة العزل: كل عميل له ذاكرة وملفات وقنوات منفصلة. اكتب قائمة فحص أمان.", "type": "build", "xp": 8, "pd": 47, "evidence": false}, {"id": "d51-2", "label": "المخرج", "t": "عزل العملاء مطبّق + قائمة فحص أمان مكتوبة.", "type": "output", "xp": 12, "pd": 47, "evidence": false}], "info": [], "pd": 47}, {"id": "d52", "label": "اليوم 52 — أدلة حامد سامي (2): التقييمات والحقن", "fold": true, "items": [{"id": "d52-0", "label": "تعلّم", "t": "التقييمات (evals): اختبارات ثابتة بتقيس جودة الوكيل قبل ما يطلع لعميل. وحقن التعليمات: أي نص جاي من بره ممكن يكون فيه تعليمة خفية، والوكيل لازم يعامله كبيانات مش كأوامر. وقواعد test-guard لتطبيقات الـ LLM: اختبر العقد مش الصياغة، واختبار الوكيل = حالة داخلة ← حالة طالعة مع موديل متمثّل (mocked).", "type": "learn", "xp": 5, "pd": 48, "evidence": false}, {"id": "d52-1", "label": "بناء", "t": "أول مجموعة تقييمات لوكيلك (حالات عادية وصعبة ومحاولات حقن)، وشغّلها في GitHub Actions.", "type": "build", "xp": 8, "pd": 48, "evidence": false}, {"id": "d52-2", "label": "المخرج", "t": "لقطة CI أخضر بالتقييمات.", "type": "output", "xp": 12, "pd": 48, "evidence": false}], "info": [], "pd": 48}, {"id": "d53", "label": "اليوم 53 — نمط الربط: أوبن كلو → JSON → n8n", "fold": true, "items": [{"id": "d53-0", "label": "تعلّم", "t": "النمط اللي بيستخدمه إسلام يوسف في شغله الحقيقي: تيليجرام ← تينا (أوبن كلو) ← حمولة JSON ← n8n ← أنظمة الشغل. ولوحة مراقبة التكلفة (زي أطلس): كل وكيل بيسجّل استهلاكه.", "type": "learn", "xp": 5, "pd": 49, "evidence": false}, {"id": "d53-1", "label": "بناء", "t": "اربط أوبن كلو بـ n8n بـ JSON: رسالة تيليجرام ← أوبن كلو يجهّز JSON ← n8n ينفّذ ← النتيجة ترجع. واعمل لوحة تكلفة بسيطة (جدول يومي: كل وكيل صرف كام).", "type": "build", "xp": 8, "pd": 49, "evidence": false}, {"id": "d53-2", "label": "المخرج", "t": "ربط أوبن كلو–n8n شغال + لوحة تكلفة.", "type": "output", "xp": 12, "pd": 49, "evidence": false}], "info": [], "pd": 49}, {"id": "boss6", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss6", "t": "سير العمل + التقييمات والأمان (5 أيام بعد الدمج) — الدليل: لقطة CI أخضر بالتقييمات + سير العمل شغال", "type": "boss", "xp": 60, "pd": 49, "evidence": true}]}]}, {"id": "p7", "kind": "phase", "label": "المرحلة 7", "title": "المرحلة 7 — المكتب الافتراضي", "short": "المكتب الافتراضي", "range": "الأيام 54–63", "note": "الهدف: بناء فريق فلوكس كامل لعميل تجريبي على النيش اللي طلع من المحادثات، ببيانات تجريبية بس. ده الديمو اللي هتبيع بيه.", "groups": [{"id": "d54", "label": "اليوم 54 — المعمارية وتعريف العميل التجريبي", "fold": true, "items": [{"id": "d54-0", "label": "تعلّم", "t": "العميل التجريبي = النيش اللي طلع من مكالمات الاستكشاف (المشكلة اللي اتكررت 3 مرات أو أكتر). ولو لسه مطلعش، اختار من الـ 10 أسماء الحقيقية بيزنس واحد (من غير قطاع فيه تضارب مصالح قبل البوابة). حدّد 3 عمليات هتأتمتها. وقائمة فحص GDPR: البيانات بتتخزن فين (سيرفر في نفس منطقة قوانين عميلك)، ومين بيشوفها، وإزاي تتمسح.", "type": "learn", "xp": 5, "pd": 50, "evidence": false}, {"id": "d54-1", "label": "بناء", "t": "ارسم معمارية المكتب (القنوات ← المنسّق ← الأقسام ← الأنظمة)، واكتب المواصفات. كل البيانات تجريبية.", "type": "build", "xp": 8, "pd": 50, "evidence": false}, {"id": "d54-2", "label": "المخرج", "t": "معمارية + مواصفات في المستودع.", "type": "output", "xp": 12, "pd": 50, "evidence": false}], "info": [], "pd": 50}, {"id": "d55", "label": "اليوم 55 — المنسّق العام + الاستقبال", "fold": true, "items": [{"id": "d55-0", "label": "بناء", "t": "ابنِ المنسّق: أوبن كلو بيستقبل كل الرسايل (تيليجرام/واتساب/سلاك)، يفرزها، يوجّهها للقسم الصح، ويرجع بالنتايج. اكتب قواعد الفرز والتوجيه لكل قسم.", "type": "build", "xp": 8, "pd": 51, "evidence": false}, {"id": "d55-1", "label": "المخرج", "t": "منسّق شغال بقواعد فرز مكتوبة.", "type": "output", "xp": 12, "pd": 51, "evidence": false}], "info": [], "pd": 51}, {"id": "d56", "label": "اليوم 56 — قسم المبيعات", "fold": true, "items": [{"id": "d56-0", "label": "بناء", "t": "المبيعات = عامل البحث (كلود + بحث الويب) لعملاء محتملين + مسودات رسايل + n8n (CRM بسيط في سوبابيس + تذكير متابعة). وكل رسالة تواصل بتعدي على مراجعتك قبل الإرسال.", "type": "build", "xp": 8, "pd": 52, "evidence": false}, {"id": "d56-1", "label": "المخرج", "t": "قسم مبيعات شغال على بيانات تجريبية.", "type": "output", "xp": 12, "pd": 52, "evidence": false}], "info": [], "pd": 52}, {"id": "d57", "label": "اليوم 57 — قسم الواتساب", "fold": true, "items": [{"id": "d57-0", "label": "بناء", "t": "الواتساب = واتساب بزنس API (مش بايليز — بايليز غير رسمي وفيه خطر حظر، ومينفعش لشغل عميل) + أوبن كلو (الرد) + n8n (السير). قواعد: رد تلقائي للأسئلة الشائعة، تحويل للإنسان لأي حاجة معقدة أو حساسة، تسجيل كل محادثة.", "type": "build", "xp": 8, "pd": 53, "evidence": false}, {"id": "d57-1", "label": "المخرج", "t": "قسم واتساب شغال بقواعد تحويل للإنسان.", "type": "output", "xp": 12, "pd": 53, "evidence": false}], "info": [], "pd": 53}, {"id": "d58", "label": "اليوم 58 — قسم السوشيال", "fold": true, "items": [{"id": "d58-0", "label": "بناء", "t": "السوشيال = مهارة المحتوى (اليوم 13) للمسودات + المنسّق للجدولة + بوابة موافقة (مفيش منشور يتنشر من غير موافقة بشرية). وتقويم محتوى أسبوعي للعميل التجريبي.", "type": "build", "xp": 8, "pd": 54, "evidence": false}, {"id": "d58-1", "label": "المخرج", "t": "قسم سوشيال + تقويم أسبوعي.", "type": "output", "xp": 12, "pd": 54, "evidence": false}], "info": [], "pd": 54}, {"id": "d59", "label": "اليوم 59 — مدير الحسابات + الموارد البشرية", "fold": true, "items": [{"id": "d59-0", "label": "بناء", "t": "مدير الحسابات = ملفات ذاكرة العميل (اليوم 41) أو جدول في سوبابيس + المنسّق للرد على استفسارات العميل عن حسابه. والموارد البشرية = كلود كود لتجهيز المستندات والإجراءات + ملف ذاكرة للإجراءات.", "type": "build", "xp": 8, "pd": 55, "evidence": false}, {"id": "d59-1", "label": "المخرج", "t": "مدير حسابات بذاكرة + قسم موارد بشرية.", "type": "output", "xp": 12, "pd": 55, "evidence": false}], "info": [], "pd": 55}, {"id": "d60", "label": "اليوم 60 — الميديا باير + العمليات", "fold": true, "items": [{"id": "d60-0", "label": "بناء", "t": "الميديا باير = عامل البحث للمنافسين والحملات + كلود كود للوحات التقارير. والعمليات = n8n لسير العمل + الكرون للمهام المجدولة والتقارير اليومية.", "type": "build", "xp": 8, "pd": 56, "evidence": false}, {"id": "d60-1", "label": "المخرج", "t": "قسم ميديا باير + قسم عمليات.", "type": "output", "xp": 12, "pd": 56, "evidence": false}], "info": [], "pd": 56}, {"id": "d61", "label": "اليوم 61 — الحسابات + حلقة المراجعة", "fold": true, "items": [{"id": "d61-0", "label": "بناء", "t": "الحسابات = كلود كود للتقارير المالية + n8n للفواتير. وحلقة المراجعة = مراجعة بموديلين (المرحلة 2) على أي كود أو سير عمل جديد قبل ما يطلع للعميل.", "type": "build", "xp": 8, "pd": 57, "evidence": false}, {"id": "d61-1", "label": "المخرج", "t": "قسم حسابات + حلقة مراجعة شغالة.", "type": "output", "xp": 12, "pd": 57, "evidence": false}], "info": [], "pd": 57}, {"id": "d62", "label": "اليوم 62 — اختبار شامل: رحلة عميل كاملة", "fold": true, "items": [{"id": "d62-0", "label": "بناء", "t": "مثّل رحلة عميل كاملة من أول رسالة لحد التقرير الأسبوعي: استفسار واتساب ← رد ← طلب ← تنفيذ ← تقرير ← فاتورة. شغّل مجموعة التقييمات (من اليوم 52) على كل قسم. صلّح اللي اتكسر.", "type": "build", "xp": 8, "pd": 58, "evidence": false}, {"id": "d62-1", "label": "المخرج", "t": "رحلة عميل كاملة شغالة + تقرير تقييمات.", "type": "output", "xp": 12, "pd": 58, "evidence": false}], "info": [], "pd": 58}, {"id": "d63", "label": "اليوم 63 — التسجيل والتوثيق", "fold": true, "items": [{"id": "d63-0", "label": "بناء", "t": "فيديو للمكتب وهو شغال (5–10 دقايق، بلغة السوق اللي بتستهدفه أو بالإنجليزي). ووثيقة المنتج: بيقدّم إيه، وإزاي بيشتغل، وتكلفة التشغيل الشهرية، والسعر المقترح.", "type": "build", "xp": 8, "pd": 59, "evidence": false}, {"id": "d63-1", "label": "الخيوط", "t": "نسخة قصيرة من الفيديو لجمهور المحتوى.", "type": "thread", "xp": 8, "pd": 59, "evidence": false}, {"id": "d63-2", "label": "المخرج", "t": "رابط الفيديو + وثيقة المنتج.", "type": "ship", "xp": 25, "pd": 59, "evidence": true}], "info": [], "pd": 59}, {"id": "boss7", "label": "⚔️ زعيم المرحلة", "kind": "bossg", "items": [{"id": "boss7", "t": "على النيش اللي طلع من المحادثات، وببيانات تجريبية — الدليل: رابط فيديو المكتب الافتراضي + وثيقة المنتج", "type": "boss", "xp": 60, "pd": 59, "evidence": true}]}]}, {"id": "p8", "kind": "phase", "label": "المرحلة 8", "title": "المرحلة 8 — البيع", "short": "البيع", "range": "الأيام 64–69", "note": "", "groups": [{"id": "d64", "label": "اليوم 64 — التغليف والتسعير", "fold": true, "items": [{"id": "d64-0", "label": "تعلّم", "t": "التسعير من التكلفة الحقيقية (اشتراكات + API + سيرفر) + وقتك + هامش. ومن غير أرقام جاهزة: الأسعار بتتحط من تكلفتك ومن أسعار المنافسين اللي لقيتهم في اليوم 22 ومن ردود المكالمات.", "type": "learn", "xp": 5, "pd": 60, "evidence": false}, {"id": "d64-1", "label": "بناء", "t": "احسب تكلفة تشغيل عميل واحد من COSTS.md. واكتب باقتين أو تلاتة وصفحة البيع (بلغة السوق + إنجليزي).", "type": "build", "xp": 8, "pd": 60, "evidence": false}, {"id": "d64-2", "label": "المخرج", "t": "صفحة بيع منشورة بأسعار محسوبة.", "type": "ship", "xp": 25, "pd": 60, "evidence": true}], "info": [], "pd": 60}, {"id": "d65", "label": "اليوم 65 — عرض البايلوت (من غير ضغط التسليم الكامل)", "fold": true, "items": [{"id": "d65-0", "label": "تعلّم", "t": "نموذج الـ 30 يوم (AI Squids): عملية واحدة ← نظام شغال ← تدريب ← قياس. والعرض بيتقدّم بعد الديمو الحي، مش قبله. والبايلوت المدفوع الصغير ليه شروط خروج واضحة: مدة قصيرة، وسعر ثابت صغير، والعميل يقدر يوقف في أي وقت، ومفيش التزام بتسليم نظام كامل، والتسليم هو عملية واحدة بموافقة بشرية.", "type": "learn", "xp": 5, "pd": 61, "evidence": false}, {"id": "d65-1", "label": "بناء", "t": "اكتب عرض البايلوت بالشروط دي + مقاييس النجاح (وقت أقل، رد أسرع، أخطاء أقل).", "type": "build", "xp": 8, "pd": 61, "evidence": false}, {"id": "d65-2", "label": "المخرج", "t": "عرض بايلوت مكتوب (صفحة واحدة).", "type": "output", "xp": 12, "pd": 61, "evidence": false}], "info": [], "pd": 61}, {"id": "d66", "label": "اليوم 66 — الوصول: القوائم والرسايل والديمو", "fold": true, "items": [{"id": "d66-0", "label": "تعلّم", "t": "نمط \"تالا\": عامل البحث بيلاقي عملاء محتملين، والوكيل بيجهّز مسودات، وأنت تراجع وتبعت. وفي السوق المحلي: الزيارة أو الرسالة بلغة السوق.", "type": "learn", "xp": 5, "pd": 62, "evidence": false}, {"id": "d66-1", "label": "بناء", "t": "قائمة 30 بيزنس (منهم الـ 10 أسماء الحقيقية، وأي قطاع فيه تضارب مصالح بس لو البوابة عدّت). رسالة + رابط الفيديو، وابعت أول 10 بنفسك.", "type": "build", "xp": 8, "pd": 62, "evidence": false}, {"id": "d66-2", "label": "المخرج", "t": "10 رسايل مبعوتة مسجّلة في الـ CRM.", "type": "output", "xp": 12, "pd": 62, "evidence": false}], "info": [], "pd": 62}, {"id": "d67", "label": "اليوم 67 — GDPR والعقود والفواتير", "fold": true, "items": [{"id": "d67-0", "label": "تعلّم", "t": "أساسيات حماية البيانات لخدمتك (GDPR كمثال لو عميلك في أوروبا): البيانات متخزنة في المنطقة الصح، وعقد معالجة بيانات (DPA)، وحق المسح، وسجل معالجة بسيط. والفاتورة بتطلع على نشاطك المسجّل. راجع المحاسب والمحامي قبل أول عقد حقيقي.", "type": "learn", "xp": 5, "pd": 63, "evidence": false}, {"id": "d67-1", "label": "بناء", "t": "مسودة عقد البايلوت (بلغة السوق + إنجليزي) بشروط الخروج + DPA + نموذج فاتورة.", "type": "build", "xp": 8, "pd": 63, "evidence": false}, {"id": "d67-2", "label": "المخرج", "t": "مسودات جاهزة للمراجعة المهنية.", "type": "output", "xp": 12, "pd": 63, "evidence": false}], "info": [], "pd": 63}, {"id": "d68", "label": "اليوم 68 — أول 10 محادثات", "fold": true, "items": [{"id": "d68-0", "label": "بناء", "t": "تابع الرسايل اللي بعتها. رد على أي رد وصل. جهّز إجابات للاعتراضات الشائعة (السعر، الأمان، \"إيه اللي يضمن إن الوكيل مش هيغلط؟\" — الإجابة: المراجعة البشرية + التقييمات + العزل). سجّل كل محادثة في الـ CRM.", "type": "build", "xp": 8, "pd": 64, "evidence": false}, {"id": "d68-1", "label": "المخرج", "t": "10 محادثات متابعة + إجابات اعتراضات مكتوبة.", "type": "output", "xp": 12, "pd": 64, "evidence": false}], "info": [], "pd": 64}, {"id": "d69", "label": "اليوم 69 — التخرج والتسليم للسلمة التانية", "fold": true, "items": [{"id": "d69-0", "label": "بناء", "t": "اجمع المحفظة: المشاريع، والفيديو، ورابط المنتج، والمنشورات، وأي تقييم أو إيراد. وحدّث جدول الخيوط: وصلت فين في كل خيط، والخطوة الجاية بموعدها. هدف أول مشروع مدفوع (خدمات) بقى أول هدف في السلمة التانية.", "type": "build", "xp": 8, "pd": 65, "evidence": false}, {"id": "d69-1", "label": "المخرج", "t": "صفحة محفظة واحدة فيها كل الروابط + جدول خيوط محدّث.", "type": "boss", "xp": 120, "pd": 65, "evidence": true}], "info": [], "pd": 65}]}, {"id": "info", "kind": "info", "title": "📖 اختصارات وقواعد الاستمرار", "groups": [{"id": "sk", "label": "اختصارات حسب مستواك (اختيارية)", "lines": ["اليوم 4 مدموج في اليوم 5: أول جلسات كلود كود بتحصل في اليومين 1 و2، فاللي فاضل من اليوم 4 هو وضع الخطة بس.", "اليوم 31 مدموج في اليوم 30: مقارنة الوكيلين بقت جزء من المراجعة بموديلين.", "اليوم 33 مدموج في اليوم 32: مراجعة السحابة مش محتاجها قبل ما يبقى فيه فريق أو عميل بكود.", "اليوم 48 مدموج في اليوم 49: لو عارف أساسيات n8n. ولو لأ، خد اليوم 48 كامل من مصادر n8n تحت.", "اشتراك جروك وهيرمس مش إجباريين: \"أدوات قليلة بعمق\". جروك بيتقيّم ببروتوكول ثابت في اليوم 36، والذاكرة بتتعمل بملفات من غير إطار شغل جديد."]}, {"id": "ad", "label": "قواعد الاستمرار", "lines": ["أسبوع خفيف كل 4 أسابيع: نص الحمل، ومن غير تعلّم جديد، بس تقفّل اللي مفتوح وترتاح.", "اللي يفوت يتمد، مش بيتراكم: يوم مرض أو ضغط يأخّر التقويم يوم، ومتحاولش تعوّضه بيومين ورا بعض.", "3 خيوط بدل خيط واحد: خدمات ومنتج وميديا، عشان ماتعتمدش على مصدر واحد.", "ديمو على بيانات تجريبية قبل أي عقد: عشان ماتلتزمش بتسليم وأنت لسه بتتعلم.", "سجل أعطال أسبوعي (10 دقايق) بدل دفتر يومي: بيتكتب بس لما حاجة تفشل."]}]}]};
+const M = GAME.meta, KEY = M.key, $ = id => document.getElementById(id);
+const blank = () => ({done:{}, ev:{}, earned:{}, open:{}, offset:0, sound:false, longest:0, lastExport:null, maxLevel:null, start:null});
+let S = blank(), canStore = true;
+function load(){ try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==="object") S=Object.assign(blank(),o); } }catch(e){ canStore=false; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ canStore=false; } $("store-warn").classList.toggle("hidden", canStore); }
+
+/* ---------- dates ---------- */
+const z=n=>String(n).padStart(2,"0");
+function iso(d){ return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
+function today(){ return iso(new Date()); }
+function P(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); }
+function add(s,n){ const d=P(s); d.setDate(d.getDate()+n); return iso(d); }
+function diff(a,b){ return Math.round((P(a)-P(b))/86400000); }
+const AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function fmt(s){ const d=P(s); return d.getDate()+" "+AR[d.getMonth()]; }
+function wstart(s){ const d=P(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); }
+
+/* ---------- relative start: day 1 = first open on this device ---------- */
+function firstDay(s){ return P(s).getDay()===0?add(s,1):s; }   // a Sunday start moves to Monday
+function slotDates(start,n,off){ const out=[null]; let d=start, credit=0;
+  for(let k=0;out.length<=n&&k<6000;k++){ const wi=Math.floor(diff(d,start)/7);
+    if(P(d).getDay()!==0){ credit+=((off+wi+1)%4===0)?.5:1; while(credit>=1-1e-9&&out.length<=n){ out.push(d); credit-=1; } }
+    d=add(d,1); }
+  return out; }
+function weekStart(k){ return add(S.start,7*(k-1)); }
+function weekEnd(k){ let e=add(S.start,7*k-1); if(P(e).getDay()===0) e=add(e,-1); return e; }
+function applySchedule(){
+  if(!S.start) S.start=firstDay(today());
+  M.start=S.start; const sd=slotDates(S.start,MAXPD,M.lwOff||0);
+  ITEMS.forEach(i=>{ i.date=i.pd?sd[i.pd]:(i.wk?weekEnd(i.wk):null); });
+  SECS.forEach(s=>{ if(s.pd0) s.range=fmt(sd[s.pd0])+" ← "+fmt(sd[s.pd1]);
+    s.groups.forEach(g=>{ if(g.base===undefined) g.base=g.label;
+      if(g.pd) g.label=g.base+" · "+fmt(sd[g.pd]);
+      else if(g.wk) g.label=g.base+" · "+fmt(weekStart(g.wk))+" – "+fmt(weekEnd(g.wk)); }); });
+}
+
+/* ---------- items ---------- */
+const ITEMS=[], SECS=GAME.sections;
+SECS.forEach(sec=>sec.groups.forEach(g=>(g.items||[]).forEach(it=>{ it.sec=sec; it.g=g; it.order=ITEMS.length; ITEMS.push(it); })));
+const MAXPD=Math.max(1,...ITEMS.map(i=>i.pd||0),...SECS.map(s=>s.pd1||0),...SECS.flatMap(s=>s.groups.map(g=>g.pd||0)));
+const BYID={}; ITEMS.forEach(i=>BYID[i.id]=i);
+const PHASES=SECS.filter(s=>s.kind==="phase");
+const secItems=s=>s.groups.flatMap(g=>g.items||[]);
+const PHASE_BONUS=100;
+const TOTAL_XP=ITEMS.reduce((a,i)=>a+i.xp,0)+PHASES.length*PHASE_BONUS;
+const TYPE={learn:"تعلّم",build:"بناء",thread:"خيوط",output:"مخرج",ship:"منشور / دليل",boss:"⚔️ زعيم",milestone:"🏁 محطة",gate:"🚧 بوابة",week:"مخرج الأسبوع"};
+const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- xp & levels ---------- */
+const TITLES=M.titles, LINES=M.levelLines;
+const TH=TITLES.map((_,i)=>Math.round(TOTAL_XP*Math.pow(i/(TITLES.length-1),1.5)));
+const phaseDone=s=>{ const t=secItems(s); return t.length>0&&t.every(i=>S.done[i.id]); };
+function xpNow(){ let x=0; ITEMS.forEach(i=>{ if(S.done[i.id]){ x+=i.xp; if(i.evidence&&S.ev[i.id]) x+=Math.round(i.xp*.2); } }); PHASES.forEach(s=>{ if(phaseDone(s)) x+=PHASE_BONUS; }); return x; }
+function levelOf(x){ let l=0; TH.forEach((t,i)=>{ if(x>=t) l=i; }); return l; }
+
+/* ---------- streak: days you DID something (any task). Sundays neutral, 1 shield per week ---------- */
+function activity(){ return new Set(Object.values(S.done)); }
+function streakAt(endDay, act){
+  let n=0, d=endDay, used={}, usedDays=[], earliest=null;
+  if(!act.has(d)) d=add(d,-1);
+  for(let k=0;k<3000;k++){
+    const wd=(P(d).getDay()+6)%7;
+    if(act.has(d)){ n++; earliest=d; }
+    else if(wd!==6){ const w=wstart(d); if(used[w]) break; used[w]=true; usedDays.push(d); }
+    d=add(d,-1);
+    if(act.size===0||(n===0&&k>14)) break;
+  }
+  // a shield only counts as spent if it bridged a gap after an earlier worked day
+  const tw=wstart(today());
+  const spent=usedDays.some(x=>wstart(x)===tw && earliest && x>earliest);
+  return {n, shield: spent?0:1};
+}
+function streakInfo(){ const act=activity(); const cur=streakAt(today(),act); const best=Math.max(S.longest||0,cur.n); return {cur:cur.n, best, shield:cur.shield}; }
+
+/* ---------- pace ---------- */
+const planned=i=>i.date?add(i.date,S.offset):null;
+function pace(){
+  const t=today(), dated=ITEMS.filter(i=>i.date&&!["thread","gate","milestone"].includes(i.type));
+  const open=dated.filter(i=>!S.done[i.id]).sort((a,b)=>planned(a)<planned(b)?-1:planned(a)>planned(b)?1:a.order-b.order);
+  const first=open[0];
+  return {first, lag:first?diff(t,planned(first)):0, before:diff(t,M.start)<0};
+}
+
+/* ---------- badges ---------- */
+function buildBadges(){
+  const B=[], c=()=>ITEMS.filter(i=>S.done[i.id]);
+  const cnt=t=>c().filter(i=>i.type===t).length;
+  B.push({id:"first",ic:"🌱",n:"أول خطوة",d:"أول بند",t:()=>c().length>=1});
+  [25,75,150].forEach(n=>{ if(n<ITEMS.length) B.push({id:"n"+n,ic:"✅",n:n+" بند",d:"خلّصت "+n+" بند",t:()=>c().length>=n}); });
+  B.push({id:"ship",ic:"🚀",n:"منشور أول",d:"أول مخرج منشور",t:()=>cnt("ship")>=1});
+  B.push({id:"ship5",ic:"📣",n:"صوتك وصل",d:"5 مخرجات منشورة",t:()=>cnt("ship")>=5});
+  B.push({id:"boss",ic:"⚔️",n:"قاهر الزعيم",d:"أول زعيم مرحلة",t:()=>cnt("boss")>=1});
+  B.push({id:"evid",ic:"🔗",n:"بالدليل",d:"5 روابط دليل",t:()=>Object.keys(S.ev).filter(k=>S.ev[k]&&S.done[k]).length>=5});
+  [3,7,14,30,60].forEach(n=>B.push({id:"st"+n,ic:"🔥",n:n+" أيام شغل",d:"سلسلة "+n+" أيام شغل حقيقي",t:()=>streakInfo().best>=n}));
+  B.push({id:"week",ic:"📅",n:"أسبوع مليان",d:"شغل في 5 أيام من أسبوع واحد",t:()=>{ const m={}; activity().forEach(d=>{ const w=wstart(d); m[w]=(m[w]||0)+1; }); return Math.max(0,...Object.values(m))>=5; }});
+  B.push({id:"dawn",ic:"🌙",n:"لحد الفجر",d:"علّمت بند بين 12 و5 الفجر",t:()=>!!S.dawn});
+  B.push({id:"gates",ic:"🛡️",n:"الحارس",d:"كل البوابات اتقفلت",t:()=>{ const g=ITEMS.filter(i=>i.type==="gate"); return g.length&&g.every(i=>S.done[i.id]); }});
+  PHASES.forEach(s=>B.push({id:"ph-"+s.id,ic:"🏆",n:s.label,d:s.short||s.title,t:()=>phaseDone(s),phase:s}));
+  B.push({id:"mile1",ic:"🏁",n:"أول محطة",d:"أول محطة كبيرة (عميل، بيع، مشروع مدفوع)",t:()=>cnt("milestone")>=1});
+  B.push({id:"mileall",ic:"🌟",n:"كل المحطات",d:"كل محطات السلمة اتحققت",t:()=>{ const m=ITEMS.filter(i=>i.type==="milestone"); return m.length>0&&m.every(i=>S.done[i.id]); }});
+  B.push({id:"half",ic:"⛰️",n:"نص الطريق",d:"50% من النقط",t:()=>xpNow()>=TOTAL_XP/2});
+  B.push({id:"grad",ic:"🎓",n:"التخرج",d:"كل المراحل خلصت",t:()=>PHASES.every(phaseDone)});
+  return B;
+}
+const BADGES=buildBadges();
+
+/* ---------- fx ---------- */
+let actx=null;
+function tone(fs,dur=.14){ if(!S.sound) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); let t=actx.currentTime;
+  fs.forEach(f=>{ const o=actx.createOscillator(),g=actx.createGain(); o.type="triangle"; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur+.02); t+=dur*.7; }); }catch(e){} }
+function vibe(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function toast(msg){ const box=$("toasts"); while(box.children.length>=3) box.firstChild.remove(); const el=document.createElement("div"); el.className="toast"; el.textContent=msg; box.appendChild(el); setTimeout(()=>el.remove(),3800); }
+function confetti(n){ if(reduced) return; const cv=$("fx"),c=cv.getContext("2d"); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#f2b84b","#ff8a5b","#3ecf8e","#5aa8ff","#a78bfa","#ff6b6b","#ffe08a"], W=innerWidth, H=innerHeight, k=Math.max(1,n|0), sp=Math.min(1.25,Math.max(.8,H/800));
+  const mk=(x,y,vx,vy)=>({x,y,vx,vy,s:6+Math.random()*7,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,sh:Math.random()<.3});
+  const side=Math.round(k*.35), mid=k-2*side, ps=[];
+  for(let i=0;i<side;i++){ ps.push(mk(-6,H+6,(6+Math.random()*9)*sp,-(13+Math.random()*10)*sp)); ps.push(mk(W+6,H+6,-(6+Math.random()*9)*sp,-(13+Math.random()*10)*sp)); }
+  for(let i=0;i<mid;i++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*9; ps.push(mk(W/2,H*.42,Math.cos(a)*v,Math.sin(a)*v-4)); }
+  let f=0; (function step(){ c.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{ p.vy+=.3; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.fillStyle=p.c; if(p.sh){ c.beginPath(); c.arc(0,0,p.s/2.6,0,6.283); c.fill(); } else c.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6); c.restore(); }); if(++f<210) requestAnimationFrame(step); else c.clearRect(0,0,cv.width,cv.height); })(); }
+function modal(ic,h,p,extra){ $("m-ic").textContent=ic; $("m-h").textContent=h; $("m-p").textContent=p; const b=$("mbtns"); b.innerHTML='<button class="primary" id="m-ok">كمّل</button>'; $("m-ok").onclick=()=>$("modal").classList.remove("show"); if(extra) b.appendChild(extra); $("modal").classList.add("show"); }
+function floatXP(el,x){ const r=el.getBoundingClientRect(), d=document.createElement("div"); d.className="floatxp"; d.textContent="+"+x+" ⭐"; d.style.left=Math.max(10,Math.min(innerWidth-90,r.left+r.width/2-30))+"px"; d.style.top=Math.max(60,r.top)+"px"; document.body.appendChild(d); setTimeout(()=>d.remove(),1100); }
+const shown={};
+function countTo(id,val){ const el=$(id), from=shown[id]===undefined?val:shown[id]; shown[id]=val; if(from===val||reduced){ el.textContent=val; return; }
+  const t0=performance.now(); (function f(now){ const k=Math.min(1,(now-t0)/650), e=1-Math.pow(1-k,3); el.textContent=Math.round(from+(val-from)*e); if(k<1) requestAnimationFrame(f); })(t0);
+  el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+
+/* ---------- awards ---------- */
+function awards(silent){
+  const fresh=[]; BADGES.forEach(b=>{ if(!S.earned[b.id]&&b.t()){ S.earned[b.id]=today(); fresh.push(b); } });
+  const lv=levelOf(xpNow());
+  if(S.maxLevel===null) S.maxLevel=lv;
+  if(!silent){
+    const ph=fresh.find(b=>b.phase), grad=fresh.find(b=>b.id==="grad");
+    if(grad){ confetti(320); tone([523,659,784,1047,1319],.25); vibe([80,60,80,60,200]); modal("👑","خلصت السلمة كلها!","رتبتك: "+TITLES[lv]+". "+(LINES[lv]||"")); }
+    else if(ph){ confetti(260); tone([523,659,784,1047],.22); vibe([60,40,60,40,160]); modal("🏆",ph.n+": خلصت!",(ph.phase.short||ph.phase.title)+" · +"+PHASE_BONUS+" نقطة مكافأة. خد نفسك واحتفل."); }
+    fresh.forEach(b=>{ if(b!==ph&&b!==grad) toast("🎖️ وسام جديد: "+b.n); });
+    if(lv>S.maxLevel){ S.maxLevel=lv; setTimeout(()=>{ confetti(200); tone([392,523,659,784],.2); if(!ph&&!grad) modal("⭐","مستوى "+(lv+1)+": "+TITLES[lv], LINES[lv]||""); else toast("⬆️ ترقية: "+TITLES[lv]); },450); }
+  } else if(lv>S.maxLevel) S.maxLevel=lv;
+  return fresh;
+}
+
+/* ---------- actions ---------- */
+function setDone(it,val,el){
+  if(val){ S.done[it.id]=today(); if(new Date().getHours()<5) S.dawn=true;
+    if(el){ floatXP(el,it.xp); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+    const g=$("xpbar"); g.classList.remove("glow"); void g.offsetWidth; g.classList.add("glow");
+    if(it.type==="milestone"){ confetti(200); tone([523,659,784,1047],.2); vibe([60,40,160]); toast("🏁 محطة كبيرة اتحققت! دي من أغلى حاجات اللعبة. حط رابط الدليل وخد +20%."); }
+    else if(it.type==="boss"){ confetti(160); tone([523,659,784],.18); vibe([50,40,120]); toast("⚔️ هزمت الزعيم! حط رابط الدليل وخد +20%."); }
+    else if(it.type==="ship"){ confetti(50); tone([659,880]); vibe(30); }
+    else { tone([700],.1); vibe(20); }
+  } else delete S.done[it.id];
+  update(false);
+}
+
+/* ---------- render ---------- */
+function mkTask(it){
+  const row=document.createElement("div"); row.className="task "+it.type; row.id="t-"+it.id;
+  const cb=document.createElement("input"); cb.type="checkbox"; cb.setAttribute("aria-label",it.t.slice(0,60));
+  cb.addEventListener("change",()=>setDone(it,cb.checked,row));
+  const body=document.createElement("div"); body.className="tbody";
+  const tx=document.createElement("div"); tx.className="tx"; tx.textContent=(it.label?it.label+": ":"")+it.t; body.appendChild(tx);
+  const meta=document.createElement("div"); meta.className="tmeta"; body.appendChild(meta);
+  if(it.evidence){ const ev=document.createElement("div"); ev.className="ev"; const inp=document.createElement("input"); inp.type="url"; inp.placeholder="رابط الدليل (ريبو، منشور، CI، فاتورة…) = +20%"; inp.value=S.ev[it.id]||"";
+    inp.addEventListener("change",()=>{ const had=!!S.ev[it.id]; const v=inp.value.trim(); if(v) S.ev[it.id]=v; else delete S.ev[it.id]; if(!had&&v&&S.done[it.id]) toast("🔗 الدليل اتسجّل: +"+Math.round(it.xp*.2)+" نقطة"); update(true); });
+    ev.appendChild(inp); const a=document.createElement("a"); a.target="_blank"; a.rel="noopener"; a.textContent="فتح"; ev.appendChild(a); body.appendChild(ev); }
+  row.append(cb,body); return row;
+}
+function render(){
+  const root=$("sections"); root.innerHTML="";
+  SECS.forEach(s=>{
+    const det=document.createElement("details"); det.className="sec"; det.id="sec-"+s.id; if(S.open["s"+s.id]) det.open=true;
+    det.addEventListener("toggle",()=>{ S.open["s"+s.id]=det.open; save(); });
+    const sum=document.createElement("summary"); sum.innerHTML='<div class="sh"><span class="st"></span><span class="sm"></span></div><div class="bar sbar"><i></i></div>';
+    sum.querySelector(".st").textContent=s.title; det.appendChild(sum);
+    const body=document.createElement("div"); body.className="sbody";
+    if(s.note){ const n=document.createElement("p"); n.className="snote"; n.textContent=s.note; body.appendChild(n); }
+    s.groups.forEach(g=>{
+      if(g.fold){
+        const dd=document.createElement("details"); dd.className="day"+(g.light?" lightw":""); dd.id="g-"+g.id; if(S.open["g"+g.id]) dd.open=true;
+        dd.addEventListener("toggle",()=>{ S.open["g"+g.id]=dd.open; save(); });
+        const sm=document.createElement("summary"); sm.innerHTML='<span class="dt"></span><span class="dc"></span>'; sm.querySelector(".dt").textContent=g.label; dd.appendChild(sm);
+        (g.info||[]).forEach(x=>{ const q=document.createElement("p"); q.className="snote"; q.textContent=x; dd.appendChild(q); });
+        (g.items||[]).forEach(it=>dd.appendChild(mkTask(it)));
+        body.appendChild(dd); return;
+      }
+      const gd=document.createElement("div"); gd.className="group"+(g.kind?" "+g.kind:"");
+      if(g.label){ const h=document.createElement("h3"); h.textContent=g.label; gd.appendChild(h); }
+      if(g.lines){ const ul=document.createElement("ul"); ul.className="info"; g.lines.forEach(x=>{ const li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); gd.appendChild(ul); }
+      (g.items||[]).forEach(it=>gd.appendChild(mkTask(it)));
+      body.appendChild(gd);
+    });
+    det.appendChild(body); root.appendChild(det);
+  });
+}
+let qSkip=0, qRef=null;
+function questList(){ return ITEMS.filter(i=>!S.done[i.id]).sort((a,b)=>{ const pa=planned(a)||"9999-12-31", pb=planned(b)||"9999-12-31"; return pa<pb?-1:pa>pb?1:a.order-b.order; }); }
+function update(silent){
+  const x=xpNow(), lv=levelOf(x), st=streakInfo(); if(st.best>(S.longest||0)) S.longest=st.best;
+  const done=ITEMS.filter(i=>S.done[i.id]).length, pct=Math.round(100*x/TOTAL_XP);
+  $("h-lvl").textContent=lv+1; $("h-rank").textContent=TITLES[lv]; countTo("h-xp",x); countTo("g-xp",x);
+  $("h-streak").textContent=st.cur; $("h-shield").textContent=st.shield; $("g-streak").textContent=st.cur; $("g-longest").textContent=st.best;
+  $("s-done").textContent=done; $("s-total").textContent=ITEMS.length; $("ring").style.setProperty("--p",pct+"%"); $("ring-t").textContent=pct+"%";
+  $("rank").textContent=TITLES[lv];
+  if(lv<TITLES.length-1){ const a=TH[lv], b=TH[lv+1], w=Math.round(100*(x-a)/Math.max(1,b-a)); $("xp-bar").style.width=w+"%"; $("h-xpbar").firstElementChild.style.width=w+"%"; $("xp-sub").textContent="المستوى "+(lv+1)+" · باقي "+(b-x)+" نقطة لرتبة «"+TITLES[lv+1]+"»"; }
+  else { $("xp-bar").style.width="100%"; $("h-xpbar").firstElementChild.style.width="100%"; $("xp-sub").textContent="آخر رتبة في السلمة دي · "+x+" نقطة"; }
+  let td=0; const wk=wstart(today()); let wx=0, wi=0; const wd=new Set();
+  ITEMS.forEach(i=>{ const d=S.done[i.id]; if(!d) return; if(d===today()) td++; if(wstart(d)===wk){ wx+=i.xp; wi++; wd.add(d); } });
+  $("s-today").textContent=td; $("w-xp").textContent=wx; $("w-items").textContent=wi; $("w-days").textContent=wd.size;
+  { const ms=ITEMS.filter(i=>i.type==="milestone"); $("s-miles").textContent=ms.filter(i=>S.done[i.id]).length; $("s-mtotal").textContent=ms.length; }
+  $("start-t").textContent=fmt(S.start);
+  // quest
+  const ql=questList(); const q=ql.length?ql[qSkip%ql.length]:null; qRef=q;
+  if(q){ $("q-t").textContent=(q.label?q.label+": ":"")+(q.t.length>150?q.t.slice(0,150)+"…":q.t); const p=planned(q);
+    $("q-m").textContent=(q.g&&q.g.fold?q.g.label.split(" — ")[0]+" · ":"")+q.sec.title+" · "+(TYPE[q.type]||"")+(p?" · مخطط ليها "+fmt(p):""); $("q-xp").textContent="+"+q.xp; $("q-done").classList.remove("hidden"); $("q-go").classList.remove("hidden"); }
+  else { $("q-t").textContent="🎓 مفيش بنود مفتوحة"; $("q-m").textContent=""; $("q-xp").textContent=""; $("q-done").classList.add("hidden"); $("q-go").classList.add("hidden"); }
+  // pace
+  const pc=pace(), el=$("pace");
+  if(pc.before) el.innerHTML='<div class="big ok">لسه مبدأناش</div><div class="sub">السلمة بتبدأ '+fmt(M.start)+'.</div>';
+  else if(!pc.first) el.innerHTML='<div class="big ok">كل المتخطط خلص 🎓</div>';
+  else if(pc.lag<=0) el.innerHTML='<div class="big ok">'+(pc.lag<0?"متقدم "+(-pc.lag)+" يوم":"في الميعاد بالظبط")+'</div><div class="sub">كمّل بنفس الهدوء. الاستمرار هو الهدف، مش السرعة.</div>';
+  else if(pc.lag<=3) el.innerHTML='<div class="big warnc">ورا الخطة بـ '+pc.lag+' يوم</div><div class="sub">عادي جدًا. اللي يفوت يتمد، مش بيتراكم.</div>';
+  else { el.innerHTML='<div class="big late">ورا الخطة بـ '+pc.lag+' يوم</div><div class="sub">القاعدة: اللي يفوت يتمد. حرّك الخطة لقدام ومن غير ذنب.</div><div style="margin-top:8px"><button id="shift">حرّك الخطة '+pc.lag+' يوم</button></div>';
+    $("shift").onclick=()=>{ S.offset+=pc.lag; toast("الخطة اتحركت "+pc.lag+" يوم. ابدأ من النهارده عادي."); update(true); }; }
+  if(S.offset) el.insertAdjacentHTML("beforeend",'<div class="sub" style="margin-top:6px">الخطة متحركة '+S.offset+' يوم عن الأصل.</div>');
+  // map
+  const map=$("map"); map.innerHTML=""; let cur=false;
+  PHASES.forEach(s=>{ const t=secItems(s), d=t.filter(i=>S.done[i.id]).length, n=document.createElement("div"); let c="node";
+    if(t.length&&d===t.length) c+=" done"; else if(!cur){ c+=" current"; cur=true; } else c+=" locked";
+    n.className=c; n.innerHTML='<div class="n"></div><div class="t"></div><div class="mini"><i style="width:'+(t.length?100*d/t.length:0)+'%"></i></div>';
+    n.querySelector(".n").textContent=s.label+(s.range?" · "+s.range:""); n.querySelector(".t").textContent=s.short||s.title;
+    n.onclick=()=>{ tab("quests"); const sec=$("sec-"+s.id); sec.open=true; S.open["s"+s.id]=true; save(); sec.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); }; map.appendChild(n); });
+  // sections
+  SECS.forEach(s=>{ const t=secItems(s), d=t.filter(i=>S.done[i.id]).length, det=$("sec-"+s.id);
+    det.querySelector(".sbar>i").style.width=(t.length?100*d/t.length:0)+"%"; det.querySelector(".sbar").classList.toggle("hidden",!t.length);
+    det.querySelector(".sm").textContent=t.length?(d+"/"+t.length+(s.range?" · "+s.range:"")):"للقراية";
+    det.classList.toggle("complete",s.kind==="phase"&&t.length>0&&d===t.length);
+    s.groups.forEach(g=>{ if(!g.fold) return; const gd=$("g-"+g.id), gt=g.items||[], gn=gt.filter(i=>S.done[i.id]).length;
+      gd.querySelector(".dc").textContent=gt.length?gn+"/"+gt.length:""; gd.classList.toggle("full",gt.length>0&&gn===gt.length); gd.classList.toggle("cur",!!q&&q.g===g); });
+    t.forEach(i=>{ const row=$("t-"+i.id), dn=S.done[i.id]; row.classList.toggle("done",!!dn); row.querySelector("input[type=checkbox]").checked=!!dn;
+      const m=row.querySelector(".tmeta"); m.innerHTML=""; const p=planned(i);
+      const a=document.createElement("span"); a.className="pill"+(i.xp>=50?" gold":""); a.textContent="+"+i.xp; m.appendChild(a);
+      const ty=document.createElement("span"); ty.className="pill type"; ty.textContent=TYPE[i.type]||""; m.appendChild(ty);
+      if(p&&!dn){ const sp=document.createElement("span"); sp.textContent="📅 "+fmt(p); m.appendChild(sp); }
+      if(dn){ const sp=document.createElement("span"); sp.textContent="✓ "+fmt(dn); m.appendChild(sp); }
+      if(i.evidence){ const link=row.querySelector(".ev a"), v=S.ev[i.id]||""; link.classList.toggle("hidden",!/^https?:\/\//.test(v)); link.href=v||"#"; } });
+  });
+  const fresh=awards(silent); renderBadges(fresh); renderBackup(); save();
+}
+function renderBadges(fresh){ const r=$("badges"); r.innerHTML=""; let n=0;
+  BADGES.forEach(b=>{ const on=!!S.earned[b.id]; if(on) n++; const d=document.createElement("div"); d.className="badge"+(on?" on":"")+(fresh&&fresh.includes(b)?" new":"");
+    d.innerHTML='<span class="ic"></span><b></b><span class="d"></span>'; d.querySelector(".ic").textContent=b.ic; d.querySelector("b").textContent=b.n; d.querySelector(".d").textContent=on?("اتفتح "+fmt(S.earned[b.id])):b.d; r.appendChild(d); });
+  $("bd-count").textContent="("+n+"/"+BADGES.length+")"; }
+function renderBackup(){ const w=$("bk-warn"); let msg=""; const n=ITEMS.filter(i=>S.done[i.id]).length;
+  if(n>5){ if(!S.lastExport) msg="لسه ما صدّرتش نسخة احتياطية. صدّر واحدة دلوقتي عشان تقدمك ما يضيعش لو المتصفح اتمسح."; else if(diff(today(),S.lastExport)>=7) msg="آخر نسخة احتياطية من أكتر من أسبوع. صدّر نسخة جديدة."; }
+  w.textContent=msg; w.classList.toggle("hidden",!msg); }
+function tab(name){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name)); ["quests","badges"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name)); }
+
+/* ---------- wiring ---------- */
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("q-done").onclick=()=>{ if(!qRef) return; qSkip=0; setDone(qRef,true,$("q-done").closest(".card")); };
+$("q-skip").onclick=()=>{ qSkip++; update(true); };
+$("q-go").onclick=()=>{ if(!qRef) return; tab("quests"); const s=$("sec-"+qRef.sec.id); s.open=true; S.open["s"+qRef.sec.id]=true; if(qRef.g.fold){ $("g-"+qRef.g.id).open=true; S.open["g"+qRef.g.id]=true; } save();
+  const el=$("t-"+qRef.id); setTimeout(()=>{ el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); },60); };
+$("btn-sound").onclick=()=>{ S.sound=!S.sound; $("btn-sound").textContent=S.sound?"🔊":"🔇"; save(); if(S.sound) tone([660,880]); };
+$("btn-open").onclick=()=>document.querySelectorAll("details.sec,details.day").forEach(d=>d.open=true);
+$("btn-close").onclick=()=>document.querySelectorAll("details.sec,details.day").forEach(d=>d.open=false);
+$("btn-export").onclick=()=>{ S.lastExport=today(); save(); const blob=new Blob([JSON.stringify({key:KEY,version:3,saved:new Date().toISOString(),state:S},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=M.exportName+"-"+today()+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); renderBackup(); toast("💾 النسخة اتصدّرت"); };
+$("btn-import").onclick=()=>$("file").click();
+$("file").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o||typeof o.state!=="object") throw 0;
+    const keep=S.start; if(o.state.done){ S=Object.assign(blank(),o.state); } else { S=Object.assign(blank(),{done:o.state}); }
+    if(!S.start) S.start=keep; applySchedule(); render(); update(true); $("btn-sound").textContent=S.sound?"🔊":"🔇"; toast("📂 التقدم رجع"); }catch(err){ toast("الملف ده مش نسخة تقدم صالحة"); } };
+  r.readAsText(f); e.target.value=""; };
+$("btn-start").onclick=()=>{ const box=document.createElement("span"); box.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:center";
+  const inp=document.createElement("input"); inp.type="date"; inp.value=today(); const b=document.createElement("button"); b.textContent="اضبط"; box.append(inp,b);
+  b.onclick=()=>{ const v=inp.value; if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ toast("اختار تاريخ صحيح"); return; }
+    S.start=firstDay(v); S.offset=0; applySchedule(); $("modal").classList.remove("show"); render(); update(true); toast("📅 اليوم 1 بقى "+fmt(S.start)+". التواريخ اتحسبت من جديد."); };
+  modal("📅","إعادة ضبط البداية","اختار اليوم 1. كل تواريخ الخطة هتتحسب منه، وتقدمك وعلاماتك مش هيتمسحوا. (لو اخترت أحد، البداية بتبقى الاتنين.)",box); };
+$("btn-reset").onclick=()=>{ const b=document.createElement("button"); b.textContent="امسح"; b.style.borderColor="var(--red)"; b.style.color="var(--red)";
+  b.onclick=()=>{ const snd=S.sound; S=blank(); S.sound=snd; applySchedule(); $("modal").classList.remove("show"); render(); update(true); };
+  modal("⚠️","تمسح كل التقدم؟","النقط والأوسمة والعلامات هيتمسحوا، واليوم 1 هيبقى النهارده، ومش هيرجعوا إلا من نسخة مصدّرة.",b); };
+
+load(); applySchedule(); render(); $("btn-sound").textContent=S.sound?"🔊":"🔇"; update(true);
+{ const st=streakInfo(); toast(st.cur>1?"🔥 "+st.cur+" أيام شغل ورا بعض، كمّل!":"أهلًا! ابدأ بمهمة النهارده 🌱"); }
+</script>
+</body>
+</html>
